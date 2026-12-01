@@ -230,6 +230,7 @@ html {
 
 .nl-menu-toggle,
 .nl-mobile-menu { display: none; }
+.nl-menu-toggle .hidden { display: none; }
 
 .nl-hero {
     min-height: 630px;
