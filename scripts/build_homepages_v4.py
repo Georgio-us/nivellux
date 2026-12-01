@@ -48,7 +48,7 @@ for lang,d in copy.items():
         tail_start = rest.index('    <div id="privacy-modal"')
         tail = rest[tail_start:]
         head = re.sub(r'\n?\s*<link rel="stylesheet" href="/site-v4.css\?v=[0-9]+">', '', head)
-        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=2">', head)
+        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=3">', head)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
         out = head + '<body class="v4-body">\n' + body(lang,d) + tail
         path.write_text(out)
