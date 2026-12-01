@@ -787,10 +787,6 @@ if (typeof lucide !== 'undefined') {
                 window.openEstimateModal?.();
                 return true;
             }
-            if (hash === '#contact') {
-                window.openConsultationModal?.();
-                return true;
-            }
             return false;
         }
 
