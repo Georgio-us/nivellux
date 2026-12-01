@@ -496,6 +496,23 @@ if (typeof lucide !== 'undefined') {
         setupForm('complex-form', 'complex-success', 'Complex');
         setupForm('commercial-form', 'commercial-success', 'Commercial');
         setupForm('licenses-form', 'licenses-success', 'Licenses');
+
+        // Refresh preview: connect the new first-screen controls to existing forms.
+        document.querySelectorAll('.nl-open-estimate').forEach(button => {
+            button.addEventListener('click', () => {
+                setMobileMenuOpen(false);
+                window.openEstimateModal?.();
+            });
+        });
+        const previewModalActions = {
+            complex: 'openComplexModal',
+            consultation: 'openConsultationModal',
+            commercial: 'openCommercialModal',
+            engineering: 'openEngineeringModal'
+        };
+        document.querySelectorAll('[data-nl-modal]').forEach(button => {
+            button.addEventListener('click', () => window[previewModalActions[button.dataset.nlModal]]?.());
+        });
         window.openPrivacyModal = function() { toggleModal('privacy-modal', true); };
         window.closePrivacyModal = function() { toggleModal('privacy-modal', false); };
 
@@ -508,7 +525,9 @@ if (typeof lucide !== 'undefined') {
         function setMobileMenuOpen(open) {
             if (!mobileMenuBtn || !mobileMenuPanel) return;
             mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            mobileMenuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+            const menuLabels = { ru: ['Открыть меню', 'Закрыть меню'], es: ['Abrir menú', 'Cerrar menú'], uk: ['Відкрити меню', 'Закрити меню'] };
+            const labels = menuLabels[document.documentElement.lang] || menuLabels.ru;
+            mobileMenuBtn.setAttribute('aria-label', labels[open ? 1 : 0]);
             mobileMenuPanel.classList.toggle('hidden', !open);
             if (iconOpen && iconClose) {
                 iconOpen.classList.toggle('hidden', open);
