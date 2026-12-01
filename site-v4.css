@@ -186,3 +186,54 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .v4-body #portfolio-modal #portfolio-dynamic-content .bg-white{background:#262320!important}
 .v4-body #portfolio-modal #portfolio-dynamic-content .bg-brand-light{background:#35302c!important}
 @media(max-width:760px){.v4-body [id$="-modal"]>div:nth-child(2){max-height:92vh!important;margin:0 12px!important}.v4-body [id$="-modal"] h2{font-size:clamp(25px,7vw,34px)!important;line-height:1.2!important}.v4-body [id$="-modal"] h3{font-size:23px!important}}
+
+/* v5: calmer contrast, image-led mobile hero, and clean service/project cards. */
+:root{--v4-orange:#d78249;--v4-black:#171716;--v4-cream:#f5f1eb}
+.v4-header-cta:hover{color:#171615}
+.v4-button{justify-content:center;text-align:center;letter-spacing:.005em}
+.v4-button-orange:hover{background:#e29967;border-color:#e29967}
+.v4-hero-geometry,.v4-project::before,.v4-contact::before{display:none!important}
+.v4-service-feature{display:flex;flex-direction:column;min-height:0;padding:0;border:1px solid rgba(255,255,255,.2);clip-path:none;background:#24211f;transition:border-color .2s}
+.v4-service-feature:hover{border-color:var(--v4-orange)}
+.v4-service-feature::before,.v4-service-feature::after{display:none}
+.v4-service-feature-image{display:block;position:relative;width:100%;height:230px;overflow:hidden}
+.v4-service-feature-image img{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.82)}
+.v4-service-feature-content{display:flex;flex:1;align-items:flex-start;height:auto;min-height:190px;padding:24px 26px 26px}
+.v4-service-feature strong{max-width:none;margin-bottom:10px;font-size:30px}
+.v4-service-feature small{max-width:none;color:#d4ccc4}
+.v4-service-feature em{margin-top:auto;padding-top:20px;color:#edaa79;text-decoration:underline;text-underline-offset:5px}
+.v4-service-row:hover{padding-left:0;color:#fff;background:rgba(255,255,255,.055)}
+.v4-service-index{color:#e9a878}
+.v4-services{background:#322e2b}
+.v4-services::before{opacity:.08;mix-blend-mode:normal}
+.v4-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,390px)}
+.v4-project:nth-child(1){grid-row:auto}
+.v4-project-3,.v4-project-4{display:block}
+.v4-project-caption{font-size:clamp(20px,2vw,28px)}
+.v4-contact{clip-path:none}
+@media(max-width:1100px){.v4-services-inner{grid-template-columns:1fr 1.4fr}.v4-service-list{grid-column:1/-1}}
+@media(max-width:760px){
+  .v4-hero{min-height:680px}
+  .v4-hero-image{inset:0;clip-path:none}
+  .v4-hero-image picture{display:block;width:100%;height:100%}
+  .v4-hero-image img{object-position:55% top;filter:saturate(.87) contrast(1.02)}
+  .v4-hero::before{background:linear-gradient(90deg,rgba(16,15,14,.86),rgba(16,15,14,.56) 65%,rgba(16,15,14,.28)),linear-gradient(0deg,rgba(16,15,14,.55),transparent 30%,rgba(16,15,14,.27) 75%,rgba(16,15,14,.43))}
+  .v4-hero-inner{padding:68px 0 64px}
+  .v4-hero h1{max-width:560px}
+  .v4-hero p{color:#f3eee9}
+  .v4-hero-actions{max-width:340px}
+  .v4-services{padding:66px 0 72px}
+  .v4-services-head{margin-bottom:28px}
+  .v4-service-feature{width:100%;min-height:0;clip-path:none}
+  .v4-service-feature-image{height:260px}
+  .v4-service-feature-content{min-height:185px;padding:23px 24px 25px}
+  .v4-service-feature strong{font-size:27px}
+  .v4-service-list{margin-top:20px}
+  .v4-project-grid{grid-template-columns:1fr;grid-template-rows:none;gap:16px}
+  .v4-project,.v4-project:nth-child(1){grid-column:auto;grid-row:auto;height:330px}
+  .v4-project-caption,.v4-project:nth-child(1) .v4-project-caption{font-size:23px;left:22px;right:22px;bottom:22px}
+  .v4-contact{clip-path:none}
+}
+@media(max-width:390px){.v4-hero{min-height:660px}.v4-hero-inner{padding-top:60px}.v4-service-feature{min-height:0}.v4-project,.v4-project:nth-child(1){height:300px}}
+/* Keep the gallery limited to cases with strong, representative photographs. */
+@media(min-width:761px){.v4-project-grid{grid-template-columns:1.15fr .85fr;grid-template-rows:repeat(2,315px)}.v4-project:nth-child(1){grid-row:span 2}}
