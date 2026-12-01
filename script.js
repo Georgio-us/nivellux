@@ -499,6 +499,23 @@ if (typeof lucide !== 'undefined') {
         setupForm('commercial-form', 'commercial-success', 'Commercial');
         setupForm('licenses-form', 'licenses-success', 'Licenses');
 
+        // Carry the first-screen selections into the existing estimate request.
+        document.getElementById('v4-quick-quote')?.addEventListener('submit', event => {
+            event.preventDefault();
+            const quick = event.currentTarget;
+            window.openEstimateModal?.();
+            const estimate = document.getElementById('estimate-form');
+            if (!estimate) return;
+            const selectValue = (name) => quick.elements.namedItem(name)?.value;
+            const checkValue = (name, value) => {
+                const field = Array.from(estimate.querySelectorAll(`[name="${name}"]`)).find(input => input.value === value);
+                if (field) field.checked = true;
+            };
+            checkValue('object_type', selectValue('quick_object'));
+            checkValue('object_area', selectValue('quick_area'));
+            checkValue('works', selectValue('quick_work'));
+        });
+
         // Refresh preview: connect the new first-screen controls to existing forms.
         document.querySelectorAll('.nl-open-estimate').forEach(button => {
             button.addEventListener('click', () => {

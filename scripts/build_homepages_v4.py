@@ -10,6 +10,14 @@ copy = {
 }
 
 def e(s): return escape(s, quote=True)
+quick_copy = {
+    'ru': dict(kicker='ПРОСТРАНСТВО / 01', quote='Смета онлайн', quote_sub='Три параметра для начала расчёта', obj='Объект', area='Площадь', work='Работы', send='Запросить расчёт', note='Ответим после уточнения деталей', preview='Смотреть работы', preview_name='Дом · El Cabanyal', objects=['Квартира','Дом','Коммерция'], areas=['До 50 м²','50–100 м²','100–150 м²','150–200 м²','200+ м²'], works=['Под ключ','Демонтаж','Электрика','Сантехника','Отделка']),
+    'es': dict(kicker='ESPACIO / 01', quote='Presupuesto online', quote_sub='Tres datos para iniciar el presupuesto', obj='Inmueble', area='Superficie', work='Trabajos', send='Solicitar presupuesto', note='Responderemos tras concretar los detalles', preview='Ver proyectos', preview_name='Casa · El Cabanyal', objects=['Piso','Casa','Local'], areas=['Hasta 50 m²','50–100 m²','100–150 m²','150–200 m²','200+ m²'], works=['Integral','Demolición','Electricidad','Fontanería','Acabados']),
+    'uk': dict(kicker='ПРОСТІР / 01', quote='Кошторис онлайн', quote_sub='Три параметри для початку розрахунку', obj='Об’єкт', area='Площа', work='Роботи', send='Запросити кошторис', note='Відповімо після уточнення деталей', preview='Дивитися роботи', preview_name='Будинок · El Cabanyal', objects=['Квартира','Будинок','Комерція'], areas=['До 50 м²','50–100 м²','100–150 м²','150–200 м²','200+ м²'], works=['Під ключ','Демонтаж','Електрика','Сантехніка','Оздоблення']),
+}
+def quote_select(label, name, values, labels, index):
+    opts = ''.join(f'<option value="{e(value)}">{e(text)}</option>' for value,text in zip(values, labels))
+    return f'<label class="v4-quote-field"><span class="v4-quote-field-label"><b>0{index}</b> {e(label)}</span><select name="{name}" aria-label="{e(label)}">{opts}</select></label>'
 def wordmark(): return '<span class="v4-wordmark"><span>NIVEL</span>LUX</span>'
 def nav_items(d, mobile=False):
     cls = 'mobile-nav-link' if mobile else ''
@@ -18,6 +26,12 @@ def langs(lang):
     return ''.join(f'<a class="mobile-lang-link {"is-active" if code==lang else ""}" href="/{code}/" hreflang="{code}" lang="{code}">{code.upper()}</a>' for code in ['ru','es','uk'])
 
 def body(lang,d):
+    q = quick_copy[lang]
+    quote_fields = ''.join([
+        quote_select(q['obj'], 'quick_object', ['apartment','house','commercial'], q['objects'], 1),
+        quote_select(q['area'], 'quick_area', ['50','100','150','200','200+'], q['areas'], 2),
+        quote_select(q['work'], 'quick_work', ['turnkey','demolition','electro','plumbing','plastering'], q['works'], 3),
+    ])
     project_imgs = ['/assets/case_townhouse/second.jpeg','/assets/case_sheila/fourth.jpg','/assets/case_misha/fifth.jpg']
     service_rows = ''.join(f'<button class="v4-service-row" type="button" data-nl-modal="{modal}"><span class="v4-service-index">0{i+2}</span><span><strong>{e(title)}</strong><small>{e(desc)}</small></span></button>' for i,(title,desc,modal) in enumerate(zip(d['other'],d['other_desc'],['consultation','commercial','engineering'])))
     projects = ''.join(f'<button type="button" class="v4-project v4-project-{i+1}" onclick="openPortfolioModal(\'proj{project_id}\')" aria-label="{e(d["case_action"])}: {e(name)}"><img src="{img}" loading="lazy" decoding="async" alt="{e(name)}"><span class="v4-project-caption"><span>{e(name)}</span></span></button>' for i,(project_id,name,img) in enumerate(zip([2,3,5],d['cases'][1:],project_imgs)))
@@ -27,7 +41,7 @@ def body(lang,d):
     return f'''<div class="v4-site">
 <header class="v4-header"><div class="v4-wrap v4-header-inner"><a href="/{lang}/" aria-label="NIVELLUX" class="v4-logo">{wordmark()}</a><nav class="v4-nav" aria-label="Navigation">{nav_items(d)}</nav><div class="v4-header-right"><div class="v4-langs">{langs(lang)}</div><span id="current-lang" class="v4-current-lang">{lang.upper()}</span><button class="v4-header-cta nl-open-estimate" type="button">{e(d['estimate'])}</button><button id="mobile-menu-btn" class="v4-menu-toggle" type="button" aria-controls="mobile-menu-panel" aria-expanded="false" aria-label="{e(d['menu'])}"><span id="mobile-menu-icon-open-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span><span id="mobile-menu-icon-close-wrap" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span></button></div></div><div id="mobile-menu-panel" class="v4-mobile-menu hidden"><nav aria-label="Mobile navigation">{nav_items(d,True)}</nav><div class="v4-mobile-langs">{langs(lang)}</div><button class="nl-open-estimate" type="button">{e(d['estimate'])} </button></div></header>
 <main>
-<section class="v4-hero" aria-labelledby="hero-title"><div class="v4-hero-image"><picture><source media="(max-width: 760px)" srcset="/assets/hero-mobile-v5.jpg"><img src="/assets/hero-concept-v4.jpg" alt="" fetchpriority="high" decoding="async"></picture></div><div class="v4-wrap v4-hero-inner"><div class="v4-hero-copy"><h1 id="hero-title">{d['hero']}</h1><p>{e(d['sub'])}</p><div class="v4-hero-actions"><button class="v4-button v4-button-orange nl-open-estimate" type="button">{e(d['discuss'])}</button><a class="v4-button v4-button-outline" href="#portfolio">{e(d['works'])}</a></div></div></div></section>
+<section class="v4-hero" aria-labelledby="hero-title"><div class="v4-hero-image"><picture><source media="(max-width: 760px)" srcset="/assets/hero-mobile-v5.jpg"><img src="/assets/hero-concept-v4.jpg" alt="" fetchpriority="high" decoding="async"></picture></div><div class="v4-wrap v4-hero-inner"><div class="v4-hero-copy"><span class="v4-hero-kicker"><span class="v4-hero-kicker-mark" aria-hidden="true"></span>{e(q['kicker'])}</span><h1 id="hero-title">{d['hero']}</h1><p>{e(d['sub'])}</p><button class="v4-hero-consult" type="button" data-nl-modal="consultation"><span class="v4-hero-consult-icon" aria-hidden="true">+</span>{e(d['discuss'])}</button></div><div class="v4-hero-bottom"><form class="v4-quote" id="v4-quick-quote"><div class="v4-quote-heading"><span class="v4-quote-icon" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M8 5h26v32H8zM8 13h8m-8 8h5m-5 8h8m13-24v32" stroke="currentColor" stroke-width="2"/></svg></span><div><h2>{e(q['quote'])}</h2><p>{e(q['quote_sub'])}</p></div></div><div class="v4-quote-fields">{quote_fields}</div><div class="v4-quote-action"><button type="submit">{e(q['send'])}<span aria-hidden="true">+</span></button><small>{e(q['note'])}</small></div></form><a class="v4-hero-preview" href="#portfolio" aria-label="{e(q['preview'])}: {e(q['preview_name'])}"><img src="/assets/case_townhouse/second.jpeg" alt="" loading="lazy" decoding="async"><span class="v4-preview-top">NIVELLUX / 01</span><span class="v4-preview-bottom"><strong>{e(q['preview'])}</strong><small>{e(q['preview_name'])}</small></span></a></div></div></section>
 <section id="services" class="v4-services" aria-labelledby="services-title"><div class="v4-wrap v4-services-inner"><div class="v4-services-head"><span class="v4-section-number">01</span><h2 id="services-title">{e(d['services'])}</h2><p>{e(d['services_intro'])}</p></div><button class="v4-service-feature" type="button" data-nl-modal="complex"><span class="v4-service-feature-image"><img src="/assets/case_townhouse/second.jpeg" alt="" loading="lazy" decoding="async"></span><span class="v4-service-feature-content"><strong>{e(d['feature'])}</strong><small>{e(d['feature_desc'])}</small><em>{e(d['detail'])} </em></span></button><div class="v4-service-list">{service_rows}</div></div></section>
 <section id="portfolio" class="v4-portfolio" aria-labelledby="portfolio-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">02</span><div><h2 id="portfolio-title">{e(d['projects'])}</h2><p>{e(d['projects_intro'])}</p></div></div><div class="v4-project-grid">{projects}</div></div></section>
 <section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">03</span><div><h2 id="process-title">{e(d['process'])}</h2><p>{e(d['process_intro'])}</p></div></div><ol class="v4-process-list">{steps}</ol></div></section>
@@ -48,7 +62,7 @@ for lang,d in copy.items():
         tail_start = rest.index('    <div id="privacy-modal"')
         tail = rest[tail_start:]
         head = re.sub(r'\n?\s*<link rel="stylesheet" href="/site-v4.css\?v=[0-9]+">', '', head)
-        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=5">', head)
+        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=6">', head)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
         out = head + '<body class="v4-body">\n' + body(lang,d) + tail
         path.write_text(out)
