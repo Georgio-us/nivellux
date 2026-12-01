@@ -309,11 +309,13 @@ if (typeof lucide !== 'undefined') {
                     i.classList.remove('active', 'shadow-lg', 'border', 'border-brand-accent/20');
                     i.classList.replace('bg-brand-dark', 'bg-brand-light');
                     i.classList.replace('text-white', 'text-brand-dark');
+                    i.querySelector('button')?.setAttribute('aria-expanded', 'false');
                 });
                 if (!isActive) {
                     item.classList.add('active', 'shadow-lg', 'border', 'border-brand-accent/20');
                     item.classList.replace('bg-brand-light', 'bg-brand-dark');
                     item.classList.replace('text-brand-dark', 'text-white');
+                    item.querySelector('button')?.setAttribute('aria-expanded', 'true');
                 }
             });
         });
