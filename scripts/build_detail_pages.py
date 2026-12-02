@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import json
+from urllib.parse import urlsplit
 
 LANGUAGES = ('ru', 'es', 'uk')
 SITE = 'https://nivellux.com'
@@ -102,8 +103,8 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-warm.css?v=2">
-<link rel="stylesheet" href="/site-details.css?v=1">
-<script src="/site-details.js?v=1" defer></script>
+<link rel="stylesheet" href="/site-details.css?v=2">
+<script src="/site-details.js?v=2" defer></script>
 </head>
 <body class="nl-detail-page">
 <header class="nl-detail-header"><div class="nl-detail-wrap">
@@ -158,22 +159,33 @@ def project_page(lang, key, t, project):
     stock = key in (4, 6)
     label = LABELS[lang]
     note = f'<p class="nl-photo-note">{label["stock"]}</p>' if stock else ''
-    image = f'<img class="nl-detail-cover" src="{escape(photo)}" alt="" fetchpriority="high">{note}'
     stats = ''.join(f'<div><dt>{escape(t[f"portf_mod_stat{i}_label"])}</dt><dd>{escape(lookup(f"stat{i}_val"))}</dd></div>'
                     for i in range(1, 3))
     steps = ''.join(f'<li><h3>{escape(lookup(f"step{i}"))}</h3><p>{escape(lookup(f"step{i}_d"))}</p></li>'
                     for i in range(1, 5))
     tech = ''.join(f'<li>{escape(t[k])}</li>' for k in project['tech'])
-    gallery = ''.join(f'<img src="{escape(src)}" alt="{escape(title + " · " + label["browse"] + " " + str(i))}" loading="lazy" decoding="async">'
-                      for i, src in enumerate(project['gallery'], 1))
-    dots = ''.join(f'<button type="button" aria-label="{label["browse"]} {i}"' +
-                   ( ' aria-current="true"' if i == 1 else '') + '></button>'
-                   for i in range(1, len(project['gallery']) + 1))
+    # Use a single sequence, treating alternate sizes of the same photo as duplicates.
+    photos = {urlsplit(src).path: src for src in project['gallery']}
+    photos[urlsplit(photo).path] = photo
+    ordered_photos = [photos.pop(urlsplit(photo).path), *photos.values()]
+    gallery_label = escape(t['portf_mod_gallery_title'])
+    slides = []
+    dots = []
+    for i, src in enumerate(ordered_photos, 1):
+        alt = escape(f'{title} · {label["browse"]} {i}')
+        loading = 'fetchpriority="high"' if i == 1 else 'loading="lazy"'
+        current = ' aria-current="true"' if i == 1 else ''
+        slides.append(
+            f'<img src="{escape(src)}" alt="{alt}" {loading} decoding="async">')
+        dots.append(
+            f'<button type="button" aria-label="{label["browse"]} {i}"{current}></button>')
     body = f"""<article>
 <div class="nl-detail-intro"><div><p>{escape(lookup('address'))}</p><h1>{escape(title)}</h1>
-<p>{escape(intro)}</p><dl class="nl-detail-facts">{stats}</dl></div><div>{image}</div></div>
-<section class="nl-detail-section"><h2>{escape(t['portf_mod_gallery_title'])}</h2>{note}
-<div class="nl-detail-gallery"><div class="nl-gallery-track" tabindex="0">{gallery}</div><div class="nl-gallery-nav">{dots}</div></div></section>
+<p>{escape(intro)}</p><dl class="nl-detail-facts">{stats}</dl></div>
+<section class="nl-detail-gallery" aria-label="{gallery_label}">
+<div class="nl-gallery-track" tabindex="0" role="group" aria-label="{gallery_label}">{''.join(slides)}</div>
+<div class="nl-gallery-nav">{''.join(dots)}</div>{note}
+</section></div>
 <section class="nl-detail-section"><h2>{escape(t['portf_mod_steps_title'])}</h2><ol class="nl-detail-steps">{steps}</ol></section>
 <section class="nl-detail-section"><h2>{escape(t['portf_mod_tech_title'])}</h2><ul class="nl-detail-tech">{tech}</ul>{quote_link(lang)}</section>
 </article>"""

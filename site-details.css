@@ -61,7 +61,7 @@
   gap: clamp(24px, 5vw, 72px);
   margin: clamp(20px, 4vw, 57px) 0;
 }
-.nl-detail-intro:has(.nl-detail-cover) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.nl-detail-intro:has(.nl-detail-cover, .nl-detail-gallery) { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
 .nl-detail-intro h1 {
   margin: 0 0 20px;
   max-width: 900px;
@@ -95,10 +95,29 @@
 .nl-detail-steps p { margin: 0; color: var(--nl-muted); }
 .nl-detail-tech { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .nl-detail-tech li { border-radius: 8px; border: 1px solid var(--nl-line); padding: 7px 12px; }
-.nl-photo-note { color: var(--nl-muted); margin: 8px 0 14px; }
-.nl-gallery-track { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.nl-photo-note { color: var(--nl-muted); margin: 2px 0 0; }
+.nl-detail-gallery { min-width: 0; }
+.nl-gallery-track {
+  position: relative;
+  display: flex;
+  aspect-ratio: 4 / 3;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--nl-field);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
 .nl-gallery-track::-webkit-scrollbar { display: none; }
-.nl-gallery-track img { flex: 0 0 100%; width: 100%; height: clamp(290px, 62svh, 620px); object-fit: contain; scroll-snap-align: start; border-radius: 12px; background: var(--nl-field); }
+.nl-gallery-track img {
+  flex: 0 0 100%;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  scroll-snap-align: start;
+}
+
 .nl-gallery-nav { display: flex; justify-content: center; margin-top: 6px; }
 .nl-gallery-nav button { display: grid; place-items: center; width: 38px; height: 40px; border: none; background: none; cursor: pointer; }
 .nl-gallery-nav button::after { content: ''; width: 7px; height: 7px; border-radius: 7px; background: #aaa; }
@@ -108,7 +127,7 @@
   .nl-detail-header .nl-detail-wrap { gap: 14px 12px; }
   .nl-detail-header nav { order: 2; width: 100%; }
   .nl-detail-langs { gap: 9px; }
-  .nl-detail-intro:has(.nl-detail-cover) { grid-template-columns: 1fr; }
+  .nl-detail-intro:has(.nl-detail-cover, .nl-detail-gallery) { grid-template-columns: 1fr; }
   .nl-detail-cover { aspect-ratio: 1.43; }
   .nl-detail-footer .nl-detail-wrap { display: grid; gap: 12px; }
 }
