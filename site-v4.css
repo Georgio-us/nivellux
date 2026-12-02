@@ -608,24 +608,6 @@ body.v4-dialog-open { overflow: hidden; }
   height: clamp(260px, 58vh, 550px);
   object-fit: contain;
 }
-.v4-carousel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
-}
-.v4-carousel-controls button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid currentColor;
-  color: inherit;
-  font-weight: 750;
-}
-.v4-carousel-controls button:disabled { opacity: .5; }
-.v4-carousel-controls button:enabled:hover { color: var(--v4-orange); }
-.v4-carousel-mobile { display: none; }
-
 @media (max-width: 760px) {
   .v4-hero-bottom { margin-top: 34px; }
   .v4-hero-primary a { flex: 1 1 135px; text-align: center; }
@@ -642,7 +624,6 @@ body.v4-dialog-open { overflow: hidden; }
     flex: 0 0 86%;
     scroll-snap-align: start;
   }
-  .v4-carousel-mobile { display: flex; }
   .v4-body #portfolio-dynamic-content > div:nth-child(2),
   .v4-body #portfolio-modal #portfolio-dynamic-content + div { padding: 22px 16px !important; }
   .v4-body #portfolio-modal #portfolio-dynamic-content + div > div { padding: 20px 14px; }
@@ -664,4 +645,114 @@ body.v4-dialog-open { overflow: hidden; }
   border: 1px solid var(--v4-orange);
   background: #1b1815 !important;
   color: var(--v4-orange) !important;
+}
+
+/* A clear opening with the estimate available on demand. */
+.v4-hero {
+  min-height: clamp(640px, 76svh, 820px);
+}
+.v4-hero-inner {
+  justify-content: center;
+  padding-block: 84px 104px;
+}
+.v4-hero-copy { animation: none; }
+.v4-hero-copy > p {
+  margin-bottom: 36px;
+}
+.v4-hero-primary {
+  gap: 12px;
+}
+.v4-hero-primary .v4-open-calculator {
+  min-height: 52px;
+  padding: 12px 22px;
+  border: 1px solid var(--v4-orange);
+  background: var(--v4-orange);
+  color: #171310;
+  font-size: 15px;
+  font-weight: 800;
+}
+.v4-hero-primary .v4-open-calculator:hover { filter: brightness(1.13); }
+.v4-hero-primary a:first-child { background: #201d19; border-color: #a99c91; color: #fff; }
+#estimate-picker .v4-quote {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#estimate-picker .v4-quote-fields { row-gap: 16px; }
+#estimate-picker .v4-picker-menu { position: static; min-width: 100%; margin-top: 4px; }
+#estimate-picker .v4-quote-action { margin-top: 24px; }
+#estimate-picker .v4-picker-menu button[aria-pressed="true"] { color: #171310; }
+
+.v4-portfolio .v4-project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+}
+.v4-portfolio .v4-project,
+.v4-portfolio .v4-project:nth-child(1) {
+  grid-row: auto;
+  min-height: 320px;
+}
+.v4-portfolio .v4-project-caption {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.v4-case-stock {
+  display: inline-block;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  background: #1d1916;
+  color: #f5f0e9;
+  font-size: 11px;
+  font-weight: 700;
+}
+.v4-gallery-track,
+.v4-portfolio .v4-project-grid { scrollbar-width: none; }
+.v4-gallery-track::-webkit-scrollbar,
+.v4-portfolio .v4-project-grid::-webkit-scrollbar { display: none; }
+.v4-carousel-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.v4-carousel-dots button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.v4-carousel-dots button::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9c8c7c;
+}
+.v4-carousel-dots button[aria-current]::after {
+  width: 17px;
+  border-radius: 5px;
+  background: var(--v4-orange);
+}
+.v4-portfolio .v4-carousel-dots button:focus-visible { outline-color: #211e1b; }
+.v4-carousel-mobile { display: none; }
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .v4-portfolio .v4-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .v4-hero { min-height: clamp(545px, 80svh, 740px); }
+  .v4-hero-inner { display: flex; padding-block: 55px 85px; }
+  .v4-hero-copy { padding-left: 0; }
+  .v4-hero-copy::before, .v4-hero-copy::after { display: none; }
+  .v4-hero h1 { margin-bottom: 22px; }
+  .v4-hero-copy > p { margin-bottom: 29px; }
+  .v4-hero-primary a, .v4-hero-primary .v4-open-calculator {
+    flex: 0 1 auto;
+    min-height: 49px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .v4-carousel-mobile { display: flex; }
 }

@@ -641,6 +641,7 @@ if (typeof lucide !== 'undefined') {
                     form.querySelector('.v4-form-error')?.remove();
                 }
                 if (formId === 'estimate-form') {
+                    showEstimatePicker(false);
                     estimateOptions.open = true;
                     estimateSummary.textContent = ui.edit;
                 }
@@ -654,13 +655,31 @@ if (typeof lucide !== 'undefined') {
         setupForm('commercial-form', 'commercial-success', 'Commercial');
         setupForm('licenses-form', 'licenses-success', 'Licenses');
 
-        // Carry the first-screen selections into the existing estimate request.
-        document.getElementById('v4-quick-quote')?.addEventListener('submit', event => {
+        const estimateModal = document.getElementById('estimate-modal');
+        const estimatePicker = document.getElementById('estimate-picker');
+        const estimateContacts = document.getElementById('estimate-form-container');
+        const estimateTitle = estimateContacts?.querySelector('h3');
+        if (estimateTitle) estimateTitle.id ||= 'estimate-contact-title';
+        const showEstimatePicker = show => {
+            if (!estimatePicker) return;
+            estimatePicker.hidden = !show;
+            estimateContacts.classList.toggle('hidden', show);
+            estimateModal.setAttribute('aria-labelledby', show ? 'quick-quote-title' : estimateTitle.id);
+        };
+
+        document.querySelectorAll('.v4-open-calculator').forEach(button => {
+            button.addEventListener('click', () => {
+                window.openEstimateModal();
+                showEstimatePicker(true);
+                pickers.forEach(picker => { picker.open = false; });
+            });
+        });
+
+        quickQuote?.addEventListener('submit', event => {
             event.preventDefault();
             const quick = event.currentTarget;
-            window.openEstimateModal?.();
+            window.openEstimateModal();
             const estimate = document.getElementById('estimate-form');
-            if (!estimate) return;
             const selectValue = (name) => quick.elements.namedItem(name)?.value;
             const checkValue = (name, value) => {
                 const field = Array.from(estimate.querySelectorAll(`[name="${name}"]`)).find(input => input.value === value);
@@ -671,6 +690,8 @@ if (typeof lucide !== 'undefined') {
             checkValue('works', selectValue('quick_work'));
             estimateSummary.textContent = Array.from(quick.querySelectorAll('select'), select => select.selectedOptions[0].text).join(' · ');
             estimateOptions.open = false;
+            estimateModal.querySelector('.overflow-y-auto').scrollTop = 0;
+            estimateModal.querySelector('.v4-dialog-close').focus({ preventScroll: true });
         });
 
         // Refresh preview: connect the new first-screen controls to existing forms.
@@ -800,29 +821,33 @@ if (typeof lucide !== 'undefined') {
             if (!track) return;
             const slides = Array.from(track.children);
             const controls = document.createElement('div');
-            controls.className = 'v4-carousel-controls' + (mobileOnly ? ' v4-carousel-mobile' : '');
-            const previous = document.createElement('button');
-            const next = document.createElement('button');
-            const counter = document.createElement('output');
-            previous.type = next.type = 'button';
-            previous.textContent = ui.previous;
-            next.textContent = ui.next;
-            controls.append(previous, counter, next);
+            controls.className = 'v4-carousel-dots' + (mobileOnly ? ' v4-carousel-mobile' : '');
+            const itemLabel = {
+                ru: mobileOnly ? 'Проект' : 'Фото',
+                es: mobileOnly ? 'Proyecto' : 'Foto',
+                uk: mobileOnly ? 'Проєкт' : 'Фото'
+            }[uiLanguage];
+            const snapPosition = slide => Math.min(slide.offsetLeft, track.scrollWidth - track.clientWidth);
+            const dots = slides.map((slide, index) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', itemLabel + ' ' + (index + 1) + ' / ' + slides.length);
+                dot.addEventListener('click', () => track.scrollTo({
+                    left: snapPosition(slide),
+                    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+                }));
+                controls.append(dot);
+                return dot;
+            });
             track.after(controls);
-            const active = () => slides.reduce((best, slide, index) =>
-                Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? index : best, 0);
             const update = () => {
-                const index = active();
-                previous.disabled = track.scrollLeft < 2;
-                next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-                counter.textContent = (next.disabled && !previous.disabled ? slides.length : index + 1) + ' / ' + slides.length;
+                const index = slides.reduce((best, slide, i) =>
+                    Math.abs(snapPosition(slide) - track.scrollLeft) < Math.abs(snapPosition(slides[best]) - track.scrollLeft) ? i : best, 0);
+                dots.forEach((dot, i) => {
+                    if (index === i) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
             };
-            const move = direction => {
-                const target = slides[Math.max(0, Math.min(slides.length - 1, active() + direction))];
-                track.scrollTo({ left: target.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-            };
-            previous.addEventListener('click', () => move(-1));
-            next.addEventListener('click', () => move(1));
             track.addEventListener('scroll', update, { passive: true });
             if (mobileOnly) window.addEventListener('resize', update);
             update();
@@ -835,6 +860,13 @@ if (typeof lucide !== 'undefined') {
             const heroAlt = data.heroAlt || t(projId + '_title');
             const fallbackGalleryAlts = data.gallery.map((_, idx) => `${t(projId + '_title')} — фото ${idx + 1}`);
             const galleryAlts = data.galleryAlts || fallbackGalleryAlts;
+            const stockLabel = {
+                ru: 'Фото для иллюстрации',
+                es: 'Imágenes ilustrativas',
+                uk: 'Ілюстративні фото'
+            }[uiLanguage];
+            const stockNote = ['proj4', 'proj6'].includes(projId)
+                ? `<span class="v4-case-stock">${stockLabel}</span>` : '';
             const galleryTiles = data.gallery.map((src, idx) => `
                 <button type="button" class="v4-gallery-slide" onclick="openLightbox('${src}')">
                     <img src="${src}" alt="${escapeHtmlAttr(galleryAlts[idx])}" loading="lazy" decoding="async">
@@ -850,6 +882,7 @@ if (typeof lucide !== 'undefined') {
                             <span class="bg-brand-accent text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide shadow-md">${t(projId + '_tag2')}</span>
                             <span class="bg-white/20 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-sm font-bold border border-white/20">${t(projId + '_tag1')}</span>
                         </div>
+                         ${stockNote}
                         <h2 class="text-4xl md:text-5xl font-bold text-white mb-3 leading-tight drop-shadow-lg">${t(projId + '_title')}</h2>
                         <p class="text-gray-200 text-lg flex items-center gap-2 drop-shadow-md"><i data-lucide="map-pin" class="w-5 h-5 text-brand-accent"></i> <span>${t(projId + '_address')}</span></p>
                     </div>
