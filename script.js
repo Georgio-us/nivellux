@@ -233,8 +233,9 @@ if (typeof lucide !== 'undefined') {
             }
         };
 
+        translations.en = window.NIVELLUX_EN_TRANSLATIONS || {};
+
         function setLanguage(lang) {
-            document.getElementById('current-lang').innerText = lang.toUpperCase();
             document.documentElement.setAttribute('lang', lang);
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -510,7 +511,8 @@ if (typeof lucide !== 'undefined') {
         const ui = {
             ru: { close: 'Закрыть', edit: 'Параметры ремонта', name: 'Ваше имя', phone: 'Телефон', error: 'Не удалось отправить заявку. Повторите попытку или позвоните нам.', previous: 'Назад', next: 'Далее', sending: 'Отправляем…' },
             es: { close: 'Cerrar', edit: 'Datos de la reforma', name: 'Nombre', phone: 'Teléfono', error: 'No se pudo enviar la solicitud. Inténtelo de nuevo o llámenos.', previous: 'Anterior', next: 'Siguiente', sending: 'Enviando…' },
-            uk: { close: 'Закрити', edit: 'Параметри ремонту', name: 'Ваше ім’я', phone: 'Телефон', error: 'Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.', previous: 'Назад', next: 'Далі', sending: 'Надсилаємо…' }
+            uk: { close: 'Закрити', edit: 'Параметри ремонту', name: 'Ваше ім’я', phone: 'Телефон', error: 'Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.', previous: 'Назад', next: 'Далі', sending: 'Надсилаємо…' },
+            en: { close: 'Close', edit: 'Renovation details', name: 'Full name', phone: 'Phone number', error: 'We couldn’t send your request. Please try again or call us.', previous: 'Previous', next: 'Next', sending: 'Sending…' }
         }[uiLanguage] || {};
 
         modals.forEach(modal => {
@@ -723,11 +725,13 @@ if (typeof lucide !== 'undefined') {
         const mobileMenuPanel = document.getElementById('mobile-menu-panel');
         const iconOpen = document.getElementById('mobile-menu-icon-open-wrap');
         const iconClose = document.getElementById('mobile-menu-icon-close-wrap');
+        const headerLanguagePicker = document.querySelector('.v4-header-right .nl-language-picker');
 
         function setMobileMenuOpen(open) {
             if (!mobileMenuBtn || !mobileMenuPanel) return;
             mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            const menuLabels = { ru: ['Открыть меню', 'Закрыть меню'], es: ['Abrir menú', 'Cerrar menú'], uk: ['Відкрити меню', 'Закрити меню'] };
+            if (open && headerLanguagePicker) headerLanguagePicker.open = false;
+            const menuLabels = { ru: ['Открыть меню', 'Закрыть меню'], es: ['Abrir menú', 'Cerrar menú'], uk: ['Відкрити меню', 'Закрити меню'], en: ['Open navigation', 'Close navigation'] };
             const labels = menuLabels[document.documentElement.lang] || menuLabels.ru;
             mobileMenuBtn.setAttribute('aria-label', labels[open ? 1 : 0]);
             mobileMenuPanel.classList.toggle('hidden', !open);
@@ -736,6 +740,10 @@ if (typeof lucide !== 'undefined') {
                 iconClose.classList.toggle('hidden', !open);
             }
         }
+
+        headerLanguagePicker?.addEventListener('toggle', () => {
+            if (headerLanguagePicker.open) setMobileMenuOpen(false);
+        });
 
         if (mobileMenuBtn && mobileMenuPanel) {
             mobileMenuBtn.addEventListener('click', () => {
@@ -830,7 +838,8 @@ if (typeof lucide !== 'undefined') {
             const itemLabel = {
                 ru: mobileOnly ? 'Проект' : 'Фото',
                 es: mobileOnly ? 'Proyecto' : 'Foto',
-                uk: mobileOnly ? 'Проєкт' : 'Фото'
+                uk: mobileOnly ? 'Проєкт' : 'Фото',
+                en: mobileOnly ? 'Project' : 'Photo'
             }[uiLanguage];
             const snapPosition = slide => Math.min(slide.offsetLeft, track.scrollWidth - track.clientWidth);
             const dots = slides.map((slide, index) => {

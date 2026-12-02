@@ -7,8 +7,8 @@ import subprocess
 import json
 from urllib.parse import urlsplit
 
-LANGUAGES = ('ru', 'es', 'uk')
-SITE = 'https://nivellux.com'
+from english_content import DETAIL_TEXT
+from site_languages import LANGUAGES, SITE, HEADER_STYLE, PHONE, alternates, language_picker
 SERVICES = {
     'complex': 'turnkey-renovation',
     'consultation': 'individual-works',
@@ -20,6 +20,10 @@ PROJECTS = {
     4: 'ciutat-vella', 5: 'misha', 6: 'leixample',
 }
 LABELS = {
+    'en': dict(home='Home', services='Services', projects='Projects', contact='Contact',
+               back_services='Back to all services', back_projects='Back to all projects',
+               quote='Request an estimate', scope='What the work includes', browse='Photo',
+               stock='Illustrative photos', privacy='Privacy policy'),
     'ru': dict(home='Главная', services='Услуги', projects='Проекты', contact='Контакты',
                back_services='Ко всем услугам', back_projects='Ко всем проектам',
                quote='Рассчитать смету', scope='Что входит в работы', browse='Фото',
@@ -34,6 +38,11 @@ LABELS = {
                stock='Ілюстративні фотографії', privacy='Політика конфіденційності'),
 }
 INDIVIDUAL = {
+    'en': ('Individual renovation works',
+           'For a specific stage of a renovation or a smaller job in a property you already use. We review what you need and agree the scope before work starts.',
+           [('Strip-out and demolition', 'Remove existing finishes or prepare the space for the next stage.'),
+            ('Electrical and plumbing work', 'Replace or install individual connections and sections of wiring or pipework.'),
+            ('Preparation and finishing', 'Prepare surfaces, plaster and paint, and install tiles or floor coverings.')]),
     'ru': ('Отдельные работы по ремонту',
            'Подходит, если нужен один этап ремонта или часть работ в уже используемом помещении. Можно обсудить конкретную задачу и согласовать её границы до начала работ.',
            [('Демонтаж', 'Снятие старой отделки и покрытий или подготовка помещения к следующему этапу.'),
@@ -80,11 +89,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
     section = 'portfolio' if kind == 'projects' else kind
     summary = escape(description, quote=True)
     name = escape(title)
-    langs = ''.join(f'<a href="{detail_url(code, kind, key)}" hreflang="{code}" lang="{code}"' +
-                    ( ' aria-current="page"' if code == lang else '') + f'>{code.upper()}</a>'
-                    for code in LANGUAGES)
-    alternate = ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{detail_url(code, kind, key)}">\n'
-                        for code in LANGUAGES)
+    paths = {code: detail_url(code, kind, key) for code in LANGUAGES}
     image = f'<meta property="og:image" content="{escape(SITE + photo if photo.startswith("/") else photo)}">' if photo else ''
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -94,7 +99,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <title>{name} | NIVELLUX</title>
 <meta name="description" content="{summary}">
 <link rel="canonical" href="{SITE}{url}">
-{alternate}<link rel="alternate" hreflang="x-default" href="{SITE}{detail_url('ru', kind, key)}">
+{alternates(paths)}
 <meta property="og:title" content="{name} | NIVELLUX">
 <meta property="og:description" content="{summary}">
 <meta property="og:url" content="{SITE}{url}">
@@ -104,13 +109,14 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-warm.css?v=2">
 <link rel="stylesheet" href="/site-details.css?v=2">
+{HEADER_STYLE}
 <script src="/site-details.js?v=2" defer></script>
 </head>
 <body class="nl-detail-page">
 <header class="nl-detail-header"><div class="nl-detail-wrap">
 <a class="nl-detail-logo" href="/{lang}/">NIVEL<span>LUX</span></a>
 <nav aria-label="{labels[kind]}"><a href="/{lang}/#services">{labels['services']}</a><a href="/{lang}/#portfolio">{labels['projects']}</a><a href="/{lang}/#contact">{labels['contact']}</a></nav>
-<div class="nl-detail-langs">{langs}</div>
+<div class="nl-header-tools">{PHONE}{language_picker(paths, lang)}</div>
 </div></header>
 <main class="nl-detail-wrap">
 <nav class="nl-crumbs" aria-label="{labels['home']} / {labels[kind]}"><ol>
@@ -194,6 +200,7 @@ def project_page(lang, key, t, project):
 
 def build_details(root):
     portfolio, translations = load_content(root)
+    translations['en'] = DETAIL_TEXT
     urls = []
     for lang in LANGUAGES:
         for kind, entries in (('services', SERVICES), ('projects', PROJECTS)):
@@ -208,7 +215,7 @@ def build_details(root):
                 path.write_text(page)
                 urls.append(url)
     sitemap = root / 'sitemap.xml'
-    source = re.sub(r'^  <url><loc>https://nivellux\.com/(?:ru|es|uk)/(?:services|projects)/[^<]+</loc></url>\n',
+    source = re.sub(r'^  <url><loc>https://nivellux\.com/(?:ru|es|uk|en)/(?:services|projects)/[^<]+</loc></url>\n',
                     '', sitemap.read_text(), flags=re.M)
     entries = ''.join(f'  <url><loc>{SITE}{url}</loc></url>\n' for url in urls)
     sitemap.write_text(source.replace('</urlset>', entries + '</urlset>'))
