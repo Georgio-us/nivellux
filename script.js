@@ -385,16 +385,57 @@ if (typeof lucide !== 'undefined') {
             setTimeout(updateSlider, 150);
         }
 
+        const modals = Array.from(document.querySelectorAll('.v4-body [id$="-modal"]'));
+        const modalStack = [];
+        const site = document.querySelector('.v4-site');
+        modals.forEach(modal => {
+            modal.inert = true;
+            modal.setAttribute('role', 'dialog');
+            const title = modal.querySelector('h2, h3');
+            if (title) {
+                title.id ||= modal.id + '-title';
+                modal.setAttribute('aria-labelledby', title.id);
+            }
+            const close = modal.querySelector('button');
+            if (close) close.classList.add('v4-dialog-close');
+        });
+
         const toggleModal = (id, show) => {
-            const m = document.getElementById(id);
-            if (!m) return;
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            const index = modalStack.findIndex(entry => entry.modal === modal);
+            if (show === (index !== -1)) return;
+            const opener = show ? document.activeElement : modalStack[index].opener;
+            if (show) modalStack.push({ modal, opener });
+            else modalStack.splice(index, 1);
+            modal.classList.toggle('opacity-0', !show);
+            modal.classList.toggle('pointer-events-none', !show);
+
+            const active = modalStack.at(-1)?.modal;
+            if (site) site.inert = Boolean(active);
+            document.body.classList.toggle('v4-dialog-open', Boolean(active));
+            modals.forEach(item => {
+                item.inert = item !== active;
+                if (item === active) item.setAttribute('aria-modal', 'true');
+                else item.removeAttribute('aria-modal');
+            });
             if (show) {
-                m.classList.remove('opacity-0', 'pointer-events-none');
+                const panel = modal.querySelector('.overflow-y-auto');
+                if (panel) panel.scrollTop = 0;
+                modal.querySelector('.v4-dialog-close')?.focus({ preventScroll: true });
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             } else {
-                m.classList.add('opacity-0', 'pointer-events-none');
+                opener?.focus({ preventScroll: true });
             }
         };
+        document.addEventListener('keydown', event => {
+            const active = modalStack.at(-1)?.modal;
+            if (event.key === 'Escape' && active) {
+                event.preventDefault();
+                if (active.id === 'lightbox-modal') window.closeLightbox();
+                else toggleModal(active.id, false);
+            }
+        });
 
         function openDesignModal() { toggleModal('design-modal', true); }
         function closeDesignModal() { toggleModal('design-modal', false); }
@@ -461,25 +502,132 @@ if (typeof lucide !== 'undefined') {
             }
         }
 
-        async function submitLead(form, source) {
-            await sendLeadToBackend(form, source);
+        const uiLanguage = document.documentElement.lang;
+        const ui = {
+            ru: { close: 'Закрыть', edit: 'Параметры ремонта', name: 'Ваше имя', phone: 'Телефон', error: 'Не удалось отправить заявку. Повторите попытку или позвоните нам.', previous: 'Назад', next: 'Далее', sending: 'Отправляем…' },
+            es: { close: 'Cerrar', edit: 'Datos de la reforma', name: 'Nombre', phone: 'Teléfono', error: 'No se pudo enviar la solicitud. Inténtelo de nuevo o llámenos.', previous: 'Anterior', next: 'Siguiente', sending: 'Enviando…' },
+            uk: { close: 'Закрити', edit: 'Параметри ремонту', name: 'Ваше ім’я', phone: 'Телефон', error: 'Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам.', previous: 'Назад', next: 'Далі', sending: 'Надсилаємо…' }
+        }[uiLanguage] || {};
+
+        modals.forEach(modal => {
+            modal.querySelector('.v4-dialog-close')?.setAttribute('aria-label', ui.close);
+            if (!modal.hasAttribute('aria-labelledby')) modal.setAttribute('aria-label', modal.id === 'lightbox-modal' ? t('portf_mod_gallery_title') : ui.close);
+        });
+
+        async function submitLead(form, source, onSuccess) {
+            const button = form.querySelector('button[type="submit"]');
+            if (button.disabled) return;
+            let error = form.querySelector('.v4-form-error');
+            if (!error) {
+                error = document.createElement('p');
+                error.className = 'v4-form-error';
+                error.setAttribute('role', 'alert');
+                button.before(error);
+            }
+            error.textContent = '';
+            const label = button.textContent;
+            button.disabled = true;
+            button.textContent = ui.sending;
+            try {
+                await sendLeadToBackend(form, source);
+                (window.dataLayer ||= []).push({ event: 'generate_lead', lead_form: source });
+                onSuccess();
+            } catch (err) {
+                console.error('[Lead] Submission failed', err);
+                error.textContent = ui.error;
+            } finally {
+                button.disabled = false;
+                button.textContent = label;
+            }
         }
+
+        document.querySelectorAll('.v4-body [id$="-modal"] form input[type="text"], .v4-body [id$="-modal"] form input[type="tel"]').forEach(input => {
+            const isPhone = input.type === 'tel';
+            const label = document.createElement('label');
+            label.className = 'v4-contact-field';
+            label.textContent = isPhone ? ui.phone : ui.name;
+            input.autocomplete = isPhone ? 'tel' : 'name';
+            input.replaceWith(label);
+            label.append(input);
+        });
+
+        const estimateForm = document.getElementById('estimate-form');
+        const estimateOptions = document.createElement('details');
+        const estimateSummary = document.createElement('summary');
+        if (estimateForm) {
+            estimateOptions.className = 'v4-estimate-options';
+            estimateOptions.open = true;
+            estimateSummary.textContent = ui.edit;
+            estimateOptions.append(estimateSummary);
+            const groups = Array.from(estimateForm.children).slice(0, 3);
+            groups[0].before(estimateOptions);
+            estimateOptions.append(...groups);
+        }
+
+        // Keep the native selects as form values and provide a styled disclosure for picking options.
+        const quickQuote = document.getElementById('v4-quick-quote');
+        const pickers = [];
+        quickQuote?.querySelectorAll('select').forEach(select => {
+            const field = select.closest('.v4-quote-field');
+            const wrapper = document.createElement('div');
+            wrapper.className = field.className;
+            field.replaceWith(wrapper);
+            wrapper.append(...field.children);
+            const picker = document.createElement('details');
+            const summary = document.createElement('summary');
+            const menu = document.createElement('div');
+            menu.className = 'v4-picker-menu';
+            const label = select.getAttribute('aria-label');
+            summary.setAttribute('aria-label', label + ': ' + select.selectedOptions[0].text);
+            summary.textContent = select.selectedOptions[0].text;
+            for (const option of select.options) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = option.text;
+                button.setAttribute('aria-pressed', String(option.selected));
+                button.addEventListener('click', () => {
+                    select.value = option.value;
+                    summary.textContent = option.text;
+                    summary.setAttribute('aria-label', label + ': ' + option.text);
+                    menu.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+                    button.setAttribute('aria-pressed', 'true');
+                    picker.open = false;
+                    summary.focus();
+                });
+                menu.append(button);
+            }
+            picker.append(summary, menu);
+            wrapper.append(picker);
+            select.hidden = true;
+            pickers.push(picker);
+            summary.addEventListener('click', () => pickers.forEach(other => {
+                if (other !== picker) other.open = false;
+            }));
+            picker.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && picker.open) {
+                    picker.open = false;
+                    summary.focus();
+                    event.stopPropagation();
+                }
+            });
+        });
+        document.addEventListener('click', event => pickers.forEach(picker => {
+            if (!picker.contains(event.target)) picker.open = false;
+        }));
 
         function setupForm(formId, successId, modalId) {
             const form = document.getElementById(formId);
             if(form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    try {
-                        await submitLead(form, formId);
+                    await submitLead(form, formId, () => {
                         document.getElementById(formId + '-container').classList.add('hidden');
-                        const s = document.getElementById(successId);
-                        s.classList.remove('hidden');
-                        s.classList.add('flex');
-                    } catch (err) {
-                        console.error('[Lead] Submission failed', err);
-                        window.alert('Не удалось отправить заявку. Попробуйте еще раз через минуту.');
-                    }
+                        const success = document.getElementById(successId);
+                        success.classList.remove('hidden');
+                        success.classList.add('flex');
+                        success.tabIndex = -1;
+                        success.focus();
+                    });
                 });
             }
             window['open' + modalId + 'Modal'] = function() {
@@ -488,7 +636,14 @@ if (typeof lucide !== 'undefined') {
                 if(fc) fc.classList.remove('hidden');
                 const suc = document.getElementById(successId);
                 if(suc){ suc.classList.add('hidden'); suc.classList.remove('flex'); }
-                if(form) form.reset();
+                if (form) {
+                    form.reset();
+                    form.querySelector('.v4-form-error')?.remove();
+                }
+                if (formId === 'estimate-form') {
+                    estimateOptions.open = true;
+                    estimateSummary.textContent = ui.edit;
+                }
             };
             window['close' + modalId + 'Modal'] = function() { toggleModal(modalId.toLowerCase() + '-modal', false); };
         }
@@ -514,6 +669,8 @@ if (typeof lucide !== 'undefined') {
             checkValue('object_type', selectValue('quick_object'));
             checkValue('object_area', selectValue('quick_area'));
             checkValue('works', selectValue('quick_work'));
+            estimateSummary.textContent = Array.from(quick.querySelectorAll('select'), select => select.selectedOptions[0].text).join(' · ');
+            estimateOptions.open = false;
         });
 
         // Refresh preview: connect the new first-screen controls to existing forms.
@@ -639,22 +796,48 @@ if (typeof lucide !== 'undefined') {
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
 
+        function setupCarousel(track, mobileOnly = false) {
+            if (!track) return;
+            const slides = Array.from(track.children);
+            const controls = document.createElement('div');
+            controls.className = 'v4-carousel-controls' + (mobileOnly ? ' v4-carousel-mobile' : '');
+            const previous = document.createElement('button');
+            const next = document.createElement('button');
+            const counter = document.createElement('output');
+            previous.type = next.type = 'button';
+            previous.textContent = ui.previous;
+            next.textContent = ui.next;
+            controls.append(previous, counter, next);
+            track.after(controls);
+            const active = () => slides.reduce((best, slide, index) =>
+                Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - track.scrollLeft) ? index : best, 0);
+            const update = () => {
+                const index = active();
+                previous.disabled = track.scrollLeft < 2;
+                next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+                counter.textContent = (next.disabled && !previous.disabled ? slides.length : index + 1) + ' / ' + slides.length;
+            };
+            const move = direction => {
+                const target = slides[Math.max(0, Math.min(slides.length - 1, active() + direction))];
+                track.scrollTo({ left: target.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            };
+            previous.addEventListener('click', () => move(-1));
+            next.addEventListener('click', () => move(1));
+            track.addEventListener('scroll', update, { passive: true });
+            if (mobileOnly) window.addEventListener('resize', update);
+            update();
+        }
+        setupCarousel(document.querySelector('.v4-project-grid'), true);
+
         window.openPortfolioModal = function(projId) {
             const data = portfolioProjectsData[projId];
             if (!data) return;
             const heroAlt = data.heroAlt || t(projId + '_title');
             const fallbackGalleryAlts = data.gallery.map((_, idx) => `${t(projId + '_title')} — фото ${idx + 1}`);
             const galleryAlts = data.galleryAlts || fallbackGalleryAlts;
-            const galleryCellClasses = [
-                "col-span-2 md:col-span-2 row-span-2 min-h-[200px] md:min-h-[400px]",
-                "col-span-1 min-h-[100px] md:min-h-[190px]",
-                "col-span-1 min-h-[100px] md:min-h-[190px]",
-                "col-span-1 min-h-[100px] md:min-h-[190px]",
-                "col-span-1 min-h-[100px] md:min-h-[190px]"
-            ];
             const galleryTiles = data.gallery.map((src, idx) => `
-                <button type="button" onclick="openLightbox('${src}')" class="${galleryCellClasses[idx]} rounded-2xl cursor-pointer hover:opacity-90 transition shadow-sm overflow-hidden">
-                    <img src="${src}" alt="${escapeHtmlAttr(galleryAlts[idx])}" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                <button type="button" class="v4-gallery-slide" onclick="openLightbox('${src}')">
+                    <img src="${src}" alt="${escapeHtmlAttr(galleryAlts[idx])}" loading="lazy" decoding="async">
                 </button>
             `).join('');
 
@@ -691,7 +874,7 @@ if (typeof lucide !== 'undefined') {
                         <div class="flex flex-col md:flex-row justify-between items-start gap-6 md:gap-4 relative z-10">
                             ${[1, 2, 3, 4].map(step => `
                                 <div class="flex flex-row md:flex-col items-start md:items-center text-left md:text-center gap-4 md:gap-3 w-full md:w-1/4">
-                                    <div class="w-12 h-12 rounded-full ${step % 2 === 0 ? 'bg-brand-accent' : 'bg-brand-dark'} text-white flex items-center justify-center font-bold shadow-md shrink-0">${step}</div>
+                                    <div class="v4-case-step">${step}</div>
                                     <div><h4 class="font-bold text-brand-dark">${t(projId + '_step' + step)}</h4><p class="text-xs text-gray-500 mt-1">${t(projId + '_step' + step + '_d')}</p></div>
                                 </div>
                             `).join('')}
@@ -700,20 +883,26 @@ if (typeof lucide !== 'undefined') {
 
                     <h3 class="text-2xl font-bold text-brand-dark mb-6">${t('portf_mod_tech_title')}</h3>
                     <div class="flex flex-wrap gap-3 mb-16">
-                        ${data.tech.map(tKey => `<span class="px-5 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200"><i data-lucide="check-circle" class="w-4 h-4 inline-block mr-1 text-brand-accent"></i> ${t(tKey)}</span>`).join('')}
+                        ${data.tech.map(tKey => `<span class="v4-case-tag">${t(tKey)}</span>`).join('')}
                     </div>
 
                     <h3 class="text-2xl font-bold text-brand-dark mb-6">${t('portf_mod_gallery_title')}</h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                    <div class="v4-gallery-track">
                         ${galleryTiles}
                     </div>
                 </div>
             `;
 
             document.getElementById('portfolio-dynamic-content').innerHTML = html;
+            const projectTitle = document.querySelector('#portfolio-dynamic-content h2');
+            if (projectTitle) {
+                projectTitle.id = 'portfolio-case-title';
+                document.getElementById('portfolio-modal').setAttribute('aria-labelledby', projectTitle.id);
+            }
+            setupCarousel(document.querySelector('.v4-gallery-track'));
             const cf = document.getElementById('portfolio-cta-form');
             const cs = document.getElementById('portfolio-cta-success');
-            if(cf) { cf.classList.remove('hidden'); cf.classList.add('flex'); cf.reset(); }
+            if(cf) { cf.classList.remove('hidden'); cf.classList.add('flex'); cf.reset(); cf.querySelector('.v4-form-error')?.remove(); }
             if(cs) { cs.classList.add('hidden'); cs.classList.remove('flex'); }
 
             toggleModal('portfolio-modal', true);
@@ -723,10 +912,14 @@ if (typeof lucide !== 'undefined') {
         window.submitPortfolioCTA = async function(e) {
             e.preventDefault();
             const form = document.getElementById('portfolio-cta-form');
-            if (form) await submitLead(form, 'portfolio-cta-form');
-            document.getElementById('portfolio-cta-form').classList.replace('flex', 'hidden');
-            document.getElementById('portfolio-cta-success').classList.replace('hidden', 'flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (!form) return;
+            await submitLead(form, 'portfolio-cta-form', () => {
+                form.classList.replace('flex', 'hidden');
+                const success = document.getElementById('portfolio-cta-success');
+                success.classList.replace('hidden', 'flex');
+                success.tabIndex = -1;
+                success.focus();
+            });
         };
 
         window.openLightbox = function(src) {
