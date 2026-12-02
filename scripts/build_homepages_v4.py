@@ -69,7 +69,7 @@ def body(lang,d):
         note = f'<small class="v4-case-stock">{e(illustrative)}</small>' if stock else ''
         return f"""<button type="button" class="v4-project" onclick="openPortfolioModal('proj{project_id}')" aria-label="{e(d['case_action'])}: {e(name)}"><img src="{e(image)}" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>{e(name)}</span>{note}</span></button>"""
 
-    service_rows = ''.join(f'<button class="v4-service-row" type="button" data-nl-modal="{modal}" id="service-format-{modal}"><span class="v4-service-index">0{i+2}</span><span><strong>{e(title)}</strong><small>{e(desc)}</small><em>{e(d["detail"])}</em></span></button>' for i,((title,desc),modal) in enumerate(zip(x['service_cards'],['consultation','commercial','engineering'])))
+    service_rows = ''.join(f'<button class="v4-service-row" type="button" data-nl-modal="{modal}" id="service-format-{modal}"><span><strong>{e(title)}</strong><small>{e(desc)}</small><em>{e(d["detail"])}</em></span></button>' for (title,desc),modal in zip(x['service_cards'],['consultation','commercial','engineering']))
     projects = ''.join(render_case(*case) for case in case_cards)
     steps = ''.join(f'<li><span>0{i+1}</span><h3>{e(title)}</h3><p>{e(desc)}</p><small>{e(result)}</small></li>' for i,(title,desc,result) in enumerate(zip(d['steps'],d['step_desc'],x['process_results'])))
     faqs = ''.join(f'<div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>{e(q)}</span><span aria-hidden="true">+</span></button><div class="faq-content">{e(a)}</div></div>' for q,a in x['faqs'])
@@ -82,8 +82,8 @@ def body(lang,d):
   <div class="v4-hero-scene">
     <div class="v4-hero-image">
       <picture>
-        <source media="(max-width: 760px)" srcset="/assets/hero-mobile-v5.jpg">
-        <img src="/assets/hero-desktop-v10.webp" width="1942" height="809" alt="" fetchpriority="high" decoding="async">
+        <source media="(max-width: 760px)" srcset="/assets/case_townhouse/hero-portrait.webp">
+        <img src="/assets/case_townhouse/hero-wide.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="v4-wrap v4-hero-inner">
@@ -110,13 +110,15 @@ def body(lang,d):
     </div>
   </div>
 </section>
-<section id="services" class="v4-services" aria-labelledby="services-title"><div class="v4-wrap v4-services-inner"><div class="v4-services-head"><span class="v4-section-number">01</span><h2 id="services-title">{e(d['services'])}</h2><p>{e(d['services_intro'])}</p></div><button class="v4-service-feature" type="button" data-nl-modal="complex"><span class="v4-service-feature-image"><img src="/assets/case_townhouse/second.jpeg" alt="" loading="lazy" decoding="async"></span><span class="v4-service-feature-content"><span class="v4-service-feature-no">01 / NIVELLUX</span><strong>{e(d['feature'])}</strong><small>{e(d['feature_desc'])}</small><span class="v4-service-feature-points">{''.join(f'<span>{e(t)}</span>' for t in x['service_points'])}</span><em>{e(d['detail'])}</em></span></button><div class="v4-service-list"><span class="v4-service-list-label">{e(x['service_label'])}</span>{service_rows}</div></div></section>
-<section id="portfolio" class="v4-portfolio" aria-labelledby="portfolio-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">02</span><div><h2 id="portfolio-title">{e(d['projects'])}</h2></div></div><div class="v4-project-grid">{projects}</div></div></section>
-<section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">03</span><div><h2 id="process-title">{e(d['process'])}</h2><p>{e(x['process_label'])}. {e(d['process_intro'])}</p></div></div><ol class="v4-process-list">{steps}</ol></div></section>
-<section class="v4-scope" aria-labelledby="scope-title"><div class="v4-wrap"><div class="v4-scope-head"><span class="v4-section-number">04</span><div><h2 id="scope-title">{e(x['estimate_title'])}</h2><p>{e(x['estimate_intro'])}</p></div><button class="nl-open-estimate" type="button">{e(x['estimate_action'])}</button></div><ol class="v4-scope-list">{estimate_items}</ol></div></section>
-<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><span class="v4-section-number">05</span><h2 id="faq-title">{e(d['faq'])}</h2><p class="v4-faq-intro">{e(x['faq_intro'])}</p></div><div class="v4-faq-list">{faqs}</div></div></section>
-<section id="blog" class="v4-blog" aria-labelledby="blog-title"><div class="v4-wrap v4-blog-grid"><div><span class="v4-section-number">06</span><h2 id="blog-title">{e(d['journal'])}</h2><a href="/{lang}/blog/" class="v4-text-link">{e(d['all_articles'])}</a></div><div class="v4-article-list">{articles}</div></div></section>
-<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">{e(x['contact_eyebrow'])}</span><h2 id="contact-title">{e(x['contact_title'])}</h2><p>{e(x['contact_intro'])}</p><button class="v4-contact-quote nl-open-estimate" type="button">{e(x['contact_quote'])}<span aria-hidden="true">+</span></button></div><div class="v4-contact-direct"><span>NIVELLUX / VALENCIA</span><a href="tel:+34664791777"><small>{e(x['contact_call'])}</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>{e(x['contact_email'])}</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
+<section id="services" class="v4-services" aria-labelledby="services-title"><div class="v4-wrap v4-services-inner"><div class="v4-services-head"><h2 id="services-title">{e(d['services'])}</h2><p>{e(d['services_intro'])}</p></div><button class="v4-service-feature" type="button" data-nl-modal="complex"><span class="v4-service-feature-image"><img src="/assets/case_townhouse/second.jpeg" alt="" loading="lazy" decoding="async"></span><span class="v4-service-feature-content"><strong>{e(d['feature'])}</strong><small>{e(d['feature_desc'])}</small><span class="v4-service-feature-points">{''.join(f'<span>{e(t)}</span>' for t in x['service_points'])}</span><em>{e(d['detail'])}</em></span></button><div class="v4-service-list"><span class="v4-service-list-label">{e(x['service_label'])}</span>{service_rows}</div></div></section>
+<section id="portfolio" class="v4-portfolio" aria-labelledby="portfolio-title"><div class="v4-wrap"><div class="v4-section-head"><div><h2 id="portfolio-title">{e(d['projects'])}</h2></div></div><div class="v4-project-grid">{projects}</div></div></section>
+<section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><div><h2 id="process-title">{e(d['process'])}</h2><p>{e(x['process_label'])}. {e(d['process_intro'])}</p></div></div><ol class="v4-process-list">{steps}</ol></div></section>
+<div class="v4-wrap v4-planning">
+<section class="v4-scope" aria-labelledby="scope-title"><div class="v4-wrap"><div class="v4-scope-head"><div><h2 id="scope-title">{e(x['estimate_title'])}</h2><p>{e(x['estimate_intro'])}</p></div><button class="nl-open-estimate" type="button">{e(x['estimate_action'])}</button></div><ol class="v4-scope-list">{estimate_items}</ol></div></section>
+<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">{e(d['faq'])}</h2><p class="v4-faq-intro">{e(x['faq_intro'])}</p></div><div class="v4-faq-list">{faqs}</div></div></section>
+</div>
+<section id="blog" class="v4-blog" aria-labelledby="blog-title"><div class="v4-wrap v4-blog-grid"><div><h2 id="blog-title">{e(d['journal'])}</h2><a href="/{lang}/blog/" class="v4-text-link">{e(d['all_articles'])}</a></div><div class="v4-article-list">{articles}</div></div></section>
+<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">{e(x['contact_eyebrow'])}</span><h2 id="contact-title">{e(x['contact_title'])}</h2><p>{e(x['contact_intro'])}</p><button class="v4-contact-quote nl-open-estimate" type="button">{e(x['contact_quote'])}<span aria-hidden="true">+</span></button></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>{e(x['contact_call'])}</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>{e(x['contact_email'])}</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
 </main><footer class="v4-footer"><div class="v4-wrap"><div class="v4-footer-top"><div class="v4-footer-brand"><a href="/{lang}/" aria-label="NIVELLUX">{wordmark()}</a><p>{e(x['footer_desc'])}</p></div><nav aria-label="Footer navigation"><strong>{e(x['footer_nav'])}</strong>{nav_items(d)}<a href="#faq">{e(d['faq'])}</a><a href="/{lang}/blog/">{e(d['journal'])}</a></nav><div class="v4-footer-contact"><strong>{e(x['footer_contacts'])}</strong><a href="tel:+34664791777">+34 664 791 777</a><a href="mailto:nivellux.slu@gmail.com">nivellux.slu@gmail.com</a><span>Valencia, España</span></div><div class="v4-footer-languages"><strong>{e(x['footer_lang'])}</strong>{langs(lang)}</div></div><div class="v4-footer-bottom"><span>© 2026 NIVELLUX OBRAS S.L. · NIF B24746745</span><a href="/{lang}/privacy/">{e(d['privacy'])}</a><span>{e(d['rights'])}</span></div></div></footer>
 </div>
 '''
@@ -134,10 +136,11 @@ for lang,d in copy.items():
         marker = '<div id="estimate-form-container">'
         picker = '<div id="estimate-picker" hidden><!-- estimate-picker -->' + estimate_picker(lang) + '<!-- /estimate-picker -->\n            </div>'
         tail = tail.replace(marker, picker + '\n            ' + marker, 1)
-        tail = re.sub(r'^.*photo-1581094288338-2314dddb7ece.*\n', '', tail, flags=re.M)
+        tail = re.sub(r'^.*(?:photo-1581094288338-2314dddb7ece|photo-1618221195710-dd6b41faaea6|photo-1558002038-1055907df827).*\n', '', tail, flags=re.M)
         tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=1.6', tail)
+        head = re.sub(r'\n?\s*<link rel="stylesheet" href="/site-warm.css\?v=[0-9]+">', '', head)
         head = re.sub(r'\n?\s*<link rel="stylesheet" href="/site-v4.css\?v=[0-9]+">', '', head)
-        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=10">', head)
+        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=10">\n    <link rel="stylesheet" href="/site-warm.css?v=1">', head)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
         out = head + '<body class="v4-body">\n' + body(lang,d) + tail
         path.write_text(out)
