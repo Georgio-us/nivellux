@@ -43,6 +43,12 @@ def estimate_picker(lang):
 def body(lang,d):
     x = detail_copy[lang]
     estimate_cta = {'ru': 'Рассчитать смету', 'es': 'Calcular presupuesto', 'uk': 'Розрахувати кошторис'}[lang]
+    portfolio_label, quote_hint = {
+        'ru': ('Из портфолио', 'Предварительный расчёт по площади и виду работ'),
+        'es': ('Proyecto realizado', 'Presupuesto preliminar según la superficie y el tipo de obra'),
+        'uk': ('З портфоліо', 'Попередній розрахунок за площею та видом робіт'),
+    }[lang]
+    separate_works, commercial = (entry[0] for entry in x['service_cards'][:2])
     illustrative = {'ru': 'Фото для иллюстрации', 'es': 'Imagen ilustrativa', 'uk': 'Ілюстративне фото'}[lang]
     extra_cases = {
         'ru': ('Апартаменты · Ciutat Vella', 'Квартира · L’Eixample'),
@@ -63,7 +69,7 @@ def body(lang,d):
         note = f'<small class="v4-case-stock">{e(illustrative)}</small>' if stock else ''
         return f"""<button type="button" class="v4-project" onclick="openPortfolioModal('proj{project_id}')" aria-label="{e(d['case_action'])}: {e(name)}"><img src="{e(image)}" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>{e(name)}</span>{note}</span></button>"""
 
-    service_rows = ''.join(f'<button class="v4-service-row" type="button" data-nl-modal="{modal}"><span class="v4-service-index">0{i+2}</span><span><strong>{e(title)}</strong><small>{e(desc)}</small><em>{e(d["detail"])}</em></span></button>' for i,((title,desc),modal) in enumerate(zip(x['service_cards'],['consultation','commercial','engineering'])))
+    service_rows = ''.join(f'<button class="v4-service-row" type="button" data-nl-modal="{modal}" id="service-format-{modal}"><span class="v4-service-index">0{i+2}</span><span><strong>{e(title)}</strong><small>{e(desc)}</small><em>{e(d["detail"])}</em></span></button>' for i,((title,desc),modal) in enumerate(zip(x['service_cards'],['consultation','commercial','engineering'])))
     projects = ''.join(render_case(*case) for case in case_cards)
     steps = ''.join(f'<li><span>0{i+1}</span><h3>{e(title)}</h3><p>{e(desc)}</p><small>{e(result)}</small></li>' for i,(title,desc,result) in enumerate(zip(d['steps'],d['step_desc'],x['process_results'])))
     faqs = ''.join(f'<div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>{e(q)}</span><span aria-hidden="true">+</span></button><div class="faq-content">{e(a)}</div></div>' for q,a in x['faqs'])
@@ -72,7 +78,38 @@ def body(lang,d):
     return f'''<div class="v4-site">
 <header class="v4-header"><div class="v4-wrap v4-header-inner"><a href="/{lang}/" aria-label="NIVELLUX" class="v4-logo">{wordmark()}</a><nav class="v4-nav" aria-label="Navigation">{nav_items(d)}</nav><div class="v4-header-right"><div class="v4-langs">{langs(lang)}</div><span id="current-lang" class="v4-current-lang">{lang.upper()}</span><button class="v4-header-cta nl-open-estimate" type="button">{e(d['estimate'])}</button><button id="mobile-menu-btn" class="v4-menu-toggle" type="button" aria-controls="mobile-menu-panel" aria-expanded="false" aria-label="{e(d['menu'])}"><span id="mobile-menu-icon-open-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span><span id="mobile-menu-icon-close-wrap" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span></button></div></div><div id="mobile-menu-panel" class="v4-mobile-menu hidden"><nav aria-label="Mobile navigation">{nav_items(d,True)}</nav><div class="v4-mobile-langs">{langs(lang)}</div><button class="nl-open-estimate" type="button">{e(d['estimate'])} </button></div></header>
 <main>
-<section class="v4-hero" aria-labelledby="hero-title"><div class="v4-hero-image"><picture><source media="(max-width: 760px)" srcset="/assets/hero-mobile-v5.jpg"><img src="/assets/hero-concept-v4.jpg" alt="" fetchpriority="high" decoding="async"></picture></div><div class="v4-wrap v4-hero-inner"><div class="v4-hero-copy"><h1 id="hero-title">{d['hero']}</h1><p>{e(d['sub'])}</p><div class="v4-hero-primary"><button type="button" class="v4-open-calculator" aria-haspopup="dialog" aria-controls="estimate-modal">{e(estimate_cta)}</button><a href="#portfolio">{e(d['works'])}</a></div></div></div></section>
+<section class="v4-hero" aria-labelledby="hero-title">
+  <div class="v4-hero-scene">
+    <div class="v4-hero-image">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/assets/hero-mobile-v5.jpg">
+        <img src="/assets/hero-desktop-v10.webp" width="1942" height="809" alt="" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="v4-wrap v4-hero-inner">
+      <div class="v4-hero-copy">
+        <h1 id="hero-title">{d['hero']}</h1>
+        <p>{e(d['sub'])}</p>
+        <div class="v4-hero-primary">
+          <button type="button" class="v4-open-calculator" aria-haspopup="dialog" aria-controls="estimate-modal">{e(estimate_cta)}</button>
+          <a href="#portfolio">{e(d['works'])}</a>
+        </div>
+        <p class="v4-hero-quote-hint">{e(quote_hint)}</p>
+      </div>
+      <button type="button" class="v4-hero-case" aria-haspopup="dialog" aria-controls="portfolio-modal" onclick="openPortfolioModal('proj2')">
+        <img src="/assets/case_townhouse/hero-preview.webp" width="360" height="640" alt="" decoding="async">
+        <span><small>{e(portfolio_label)}</small><strong>{e(names[1])}</strong></span>
+      </button>
+    </div>
+  </div>
+  <div class="v4-hero-services">
+    <div class="v4-wrap">
+      <button type="button" data-nl-modal="complex" aria-haspopup="dialog">{e(d['feature'])}</button>
+      <a href="#service-format-consultation">{e(separate_works)}</a>
+      <button type="button" data-nl-modal="commercial" aria-haspopup="dialog">{e(commercial)}</button>
+    </div>
+  </div>
+</section>
 <section id="services" class="v4-services" aria-labelledby="services-title"><div class="v4-wrap v4-services-inner"><div class="v4-services-head"><span class="v4-section-number">01</span><h2 id="services-title">{e(d['services'])}</h2><p>{e(d['services_intro'])}</p></div><button class="v4-service-feature" type="button" data-nl-modal="complex"><span class="v4-service-feature-image"><img src="/assets/case_townhouse/second.jpeg" alt="" loading="lazy" decoding="async"></span><span class="v4-service-feature-content"><span class="v4-service-feature-no">01 / NIVELLUX</span><strong>{e(d['feature'])}</strong><small>{e(d['feature_desc'])}</small><span class="v4-service-feature-points">{''.join(f'<span>{e(t)}</span>' for t in x['service_points'])}</span><em>{e(d['detail'])}</em></span></button><div class="v4-service-list"><span class="v4-service-list-label">{e(x['service_label'])}</span>{service_rows}</div></div></section>
 <section id="portfolio" class="v4-portfolio" aria-labelledby="portfolio-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">02</span><div><h2 id="portfolio-title">{e(d['projects'])}</h2></div></div><div class="v4-project-grid">{projects}</div></div></section>
 <section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><span class="v4-section-number">03</span><div><h2 id="process-title">{e(d['process'])}</h2><p>{e(x['process_label'])}. {e(d['process_intro'])}</p></div></div><ol class="v4-process-list">{steps}</ol></div></section>
@@ -100,7 +137,7 @@ for lang,d in copy.items():
         tail = re.sub(r'^.*photo-1581094288338-2314dddb7ece.*\n', '', tail, flags=re.M)
         tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=1.6', tail)
         head = re.sub(r'\n?\s*<link rel="stylesheet" href="/site-v4.css\?v=[0-9]+">', '', head)
-        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=9">', head)
+        head = re.sub(r'<link rel="stylesheet" href="/styles.css\?v=3">', '<link rel="stylesheet" href="/styles.css?v=3">\n    <link rel="stylesheet" href="/site-v4.css?v=10">', head)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
         out = head + '<body class="v4-body">\n' + body(lang,d) + tail
         path.write_text(out)
