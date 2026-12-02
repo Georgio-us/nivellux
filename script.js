@@ -422,7 +422,11 @@ if (typeof lucide !== 'undefined') {
             if (show) {
                 const panel = modal.querySelector('.overflow-y-auto');
                 if (panel) panel.scrollTop = 0;
-                modal.querySelector('.v4-dialog-close')?.focus({ preventScroll: true });
+                const focusTarget = panel || modal.querySelector('.v4-dialog-close');
+                if (focusTarget) {
+                    if (panel) panel.tabIndex = -1;
+                    focusTarget.focus({ preventScroll: true });
+                }
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             } else {
                 opener?.focus({ preventScroll: true });
@@ -667,12 +671,13 @@ if (typeof lucide !== 'undefined') {
             estimateModal.setAttribute('aria-labelledby', show ? 'quick-quote-title' : estimateTitle.id);
         };
 
+        function openCalculator() {
+            window.openEstimateModal();
+            showEstimatePicker(true);
+            pickers.forEach(picker => { picker.open = false; });
+        }
         document.querySelectorAll('.v4-open-calculator').forEach(button => {
-            button.addEventListener('click', () => {
-                window.openEstimateModal();
-                showEstimatePicker(true);
-                pickers.forEach(picker => { picker.open = false; });
-            });
+            button.addEventListener('click', openCalculator);
         });
 
         quickQuote?.addEventListener('submit', event => {
@@ -691,7 +696,7 @@ if (typeof lucide !== 'undefined') {
             estimateSummary.textContent = Array.from(quick.querySelectorAll('select'), select => select.selectedOptions[0].text).join(' · ');
             estimateOptions.open = false;
             estimateModal.querySelector('.overflow-y-auto').scrollTop = 0;
-            estimateModal.querySelector('.v4-dialog-close').focus({ preventScroll: true });
+            estimateModal.querySelector('.overflow-y-auto').focus({ preventScroll: true });
         });
 
         // Refresh preview: connect the new first-screen controls to existing forms.
@@ -1010,7 +1015,7 @@ if (typeof lucide !== 'undefined') {
         function handleHomepageCtaHash() {
             const hash = (window.location.hash || '').toLowerCase();
             if (hash === '#estimate') {
-                window.openEstimateModal?.();
+                openCalculator();
                 return true;
             }
             return false;
