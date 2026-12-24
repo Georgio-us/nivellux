@@ -4,7 +4,7 @@ HOME = dict(
     nav=['Services', 'Projects', 'Our process', 'Contact'],
     menu='Open navigation', estimate='Request an estimate',
     hero='Renovations <br>in Valencia',
-    sub='We renovate apartments, houses and commercial spaces, from planning through to the final finishes.',
+    sub='We renovate flats, houses and commercial spaces. Free site visit and measurements. Get a free quote within 24 hours.',
     works='See our work', services='Renovation services',
     services_intro='Tell us what you want to change. We’ll help you define the work before you commit.',
     feature='Full renovations',
