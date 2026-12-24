@@ -110,7 +110,7 @@ def body(lang,d):
 <section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">{e(d['faq'])}</h2><p class="v4-faq-intro">{e(x['faq_intro'])}</p></div><div class="v4-faq-list">{faqs}</div></div></section>
 </div></div>
 <section id="blog" class="v4-blog" aria-labelledby="blog-title"><div class="v4-wrap v4-blog-grid"><div><h2 id="blog-title">{e(d['journal'])}</h2><a href="/{lang}/blog/" class="v4-text-link">{e(d['all_articles'])}</a></div><div class="v4-article-list">{articles}</div></div></section>
-<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">{e(x['contact_eyebrow'])}</span><h2 id="contact-title">{e(x['contact_title'])}</h2><p>{e(x['contact_intro'])}</p><button class="v4-contact-quote nl-open-estimate" type="button">{CALCULATOR}{e(x['contact_quote'])}</button></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>{e(x['contact_call'])}</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>{e(x['contact_email'])}</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
+<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">{e(x['contact_eyebrow'])}</span><h2 id="contact-title">{e(x['contact_title'])}</h2><p>{e(x['contact_intro'])}</p><button class="v4-contact-quote nl-open-estimate" type="button">{CALCULATOR}{e(x['contact_quote'])}</button></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>{e(x['contact_call'])}</small><strong>+34 664 791 777</strong></a><a href="https://wa.me/34664791777" rel="noopener noreferrer" target="_blank"><small>WhatsApp</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>{e(x['contact_email'])}</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
 </main>{footer(lang, home_paths)}
 </div>
 '''
@@ -135,7 +135,7 @@ def english_home_template(source):
     config = re.search(r'<script>window.NIVELLUX_LEADS_API_URL.*?</script>', source)[0]
     tail = estimate + f"""    <script>window.NIVELLUX_EN_TRANSLATIONS = {json.dumps(UI, ensure_ascii=False)};</script>
     {config}
-    <script src="/script.js?v=1.9" defer></script>
+    <script src="/script.js?v=2.0" defer></script>
 </body>
 </html>
 """
@@ -157,8 +157,8 @@ for lang, data in copy.items():
         picker = '<div id="estimate-picker" hidden><!-- estimate-picker -->' + estimate_picker(lang) + '<!-- /estimate-picker -->\n            </div>'
         tail = tail.replace(marker, picker + '\n            ' + marker, 1)
         tail = re.sub(r'^.*(?:photo-1581094288338-2314dddb7ece|photo-1618221195710-dd6b41faaea6|photo-1558002038-1055907df827).*\n', '', tail, flags=re.M)
-        tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=1.9', tail)
-        head = head.replace('    <link rel="stylesheet" href="/site-footer.css?v=1">\n', '')
+        tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=2.0', tail)
+        head = head.replace(f'    {FOOTER_STYLE}\n', '')
         head = re.sub(r'^    <link rel="alternate"[^\n]*\n', '', head, flags=re.M)
         head = re.sub(r'(^    <link rel="canonical"[^\n]*\n)', lambda m: m[1] + '    ' + alternates(home_paths).replace('\n', '\n    ') + '\n', head, flags=re.M)
         head = re.sub(r'"inLanguage":\[[^]]+\]', '"inLanguage":' + json.dumps(LANGUAGES, separators=(',', ':')), head)

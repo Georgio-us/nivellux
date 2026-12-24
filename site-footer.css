@@ -110,3 +110,20 @@ html:lang(es) #estimate-form-container > p[data-i18n="modal_desc"] {
   font-size: 16px;
   line-height: 1.45;
 }
+
+.nl-consent:not([hidden]) {
+  position:fixed; z-index:9999; bottom:12px; left:12px; width:min(550px,calc(100% - 24px));
+  box-sizing:border-box; max-height:65dvh; overflow:auto; padding:18px; border-radius:12px;
+  color:#fff; background:#191919; border:1px solid #666; box-shadow:0 6px 30px #0005;
+  font:400 16px/1.45 Manrope,Arial,sans-serif;
+}
+.nl-consent[hidden]{display:none}
+.nl-consent p{margin:0;color:inherit;font:inherit}
+.nl-consent a,.nl-cookie-settings{text-decoration:underline;color:inherit}
+.nl-consent div{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.nl-consent label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.nl-consent input{width:18px;height:18px;accent-color:var(--orange,#e9772b)}
+.nl-consent button,.nl-cookie-settings{cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;padding:0}
+.nl-consent button{flex:auto;border:1px solid #aaa;border-radius:7px;min-height:44px;padding:6px 10px}
+.nl-consent button:hover{border-color:var(--orange,#e9772b)}
+.nl-footer-legal{flex-wrap:wrap}

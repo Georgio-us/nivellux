@@ -490,7 +490,7 @@ if (typeof lucide !== 'undefined') {
             if (!LEADS_API_URL) throw new Error('LEADS_API_URL is not configured');
             const payload = {
                 source,
-                pageUrl: window.location.href,
+                pageUrl: window.nlLeadUrl?.() || location.origin + location.pathname,
                 language: document.documentElement.lang || 'ru',
                 submittedAt: new Date().toISOString(),
                 fields: collectLeadFields(form)
@@ -505,6 +505,9 @@ if (typeof lucide !== 'undefined') {
             if (!res.ok) {
                 throw new Error(`Lead API responded with ${res.status}`);
             }
+            const result = await res.json();
+            if (result.ok !== true) throw new Error('Lead was not confirmed');
+            return result.id;
         }
 
         const uiLanguage = document.documentElement.lang;
@@ -535,8 +538,12 @@ if (typeof lucide !== 'undefined') {
             button.disabled = true;
             button.textContent = ui.sending;
             try {
-                await sendLeadToBackend(form, source);
-                (window.dataLayer ||= []).push({ event: 'generate_lead', lead_form: source });
+                const id = await sendLeadToBackend(form, source);
+                try {
+                    window.nlMeasure?.('generate_lead', { lead_form: source, transaction_id: String(id) });
+                } catch (error) {
+                    console.warn('Measurement unavailable', error);
+                }
                 onSuccess();
             } catch (err) {
                 console.error('[Lead] Submission failed', err);
