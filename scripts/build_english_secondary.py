@@ -1,3 +1,4 @@
+from site_footer import footer, FOOTER_STYLE
 """Publish the English journal and privacy policy with reciprocal language links."""
 
 from html import escape
@@ -42,13 +43,15 @@ def shell(source, paths, title, description, main):
   <meta property="og:url" content="{SITE}{paths['en']}">
   <meta property="og:locale" content="en_GB">
 """ + head[metadata_end:]
+    head = head.replace(f'  {FOOTER_STYLE}\n', '')
     head = head.replace(f'  {HEADER_STYLE}\n', '')
     return head + f"""  {HEADER_STYLE}
+  {FOOTER_STYLE}
 </head>
 <body class="v4-secondary">
   {secondary_header('en', paths)}
   {main}
-  <footer class="v4-secondary-footer"><div class="v4-wrap"><a href="/en/">NIVELLUX</a><div><a href="/en/">Home</a><a href="/en/blog/">Renovation guides</a><a href="/en/privacy/">Privacy policy</a></div></div></footer>
+  {footer('en', paths)}
 </body>
 </html>
 """
@@ -104,6 +107,8 @@ def build_secondary(root):
             page = re.sub(r'(?:  <link rel="alternate"[^\n]*\n)+',
                           lambda _: '  ' + alternates(paths).replace('\n', '\n  ') + '\n', page)
             page = page.replace(f'  {HEADER_STYLE}\n', '').replace('</head>', f'  {HEADER_STYLE}\n</head>')
+            page = page.replace(f'  {FOOTER_STYLE}\n', '').replace('</head>', f'  {FOOTER_STYLE}\n</head>')
+            page = re.sub(r'<footer\b.*?</footer>', lambda _: footer(lang, paths), page, flags=re.S)
             target.write_text(re.sub(HEADER, lambda _: secondary_header(lang, paths), page, flags=re.S))
 
     sitemap = root / 'sitemap.xml'

@@ -1,3 +1,4 @@
+from site_footer import footer, CALCULATOR, FOOTER_STYLE
 """Render crawlable service and project pages from existing site content."""
 
 from html import escape
@@ -30,7 +31,7 @@ LABELS = {
                stock='Иллюстративные фотографии', privacy='Политика конфиденциальности'),
     'es': dict(home='Inicio', services='Servicios', projects='Proyectos', contact='Contacto',
                back_services='Volver a servicios', back_projects='Volver a proyectos',
-               quote='Calcular presupuesto', scope='Qué incluyen los trabajos', browse='Foto',
+               quote='Pedir presupuesto', scope='Qué incluyen los trabajos', browse='Foto',
                stock='Imágenes ilustrativas', privacy='Política de privacidad'),
     'uk': dict(home='Головна', services='Послуги', projects='Проєкти', contact='Контакти',
                back_services='До всіх послуг', back_projects='До всіх проєктів',
@@ -48,8 +49,8 @@ INDIVIDUAL = {
            [('Демонтаж', 'Снятие старой отделки и покрытий или подготовка помещения к следующему этапу.'),
             ('Электрика и сантехника', 'Замена или монтаж отдельных точек и участков коммуникаций.'),
             ('Черновая и чистовая отделка', 'Подготовка поверхностей, штукатурка, покраска, укладка плитки и напольных покрытий.')]),
-    'es': ('Trabajos de reforma por separado',
-           'Para una fase concreta de una reforma o una intervención parcial en un inmueble en uso. Revisamos la necesidad y acordamos el alcance antes de empezar.',
+    'es': ('Reformas parciales en Valencia',
+           'Si solo necesita renovar una parte de su vivienda o local, acordamos qué trabajos se harán, en qué orden y qué zonas se verán afectadas.',
            [('Demolición', 'Retirada de revestimientos y preparación del espacio para la siguiente fase.'),
             ('Electricidad y fontanería', 'Sustitución o instalación de puntos y tramos concretos.'),
             ('Preparación y acabados', 'Preparación de superficies, enlucido, pintura, alicatado y pavimentos.')]),
@@ -110,6 +111,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <link rel="stylesheet" href="/site-warm.css?v=2">
 <link rel="stylesheet" href="/site-details.css?v=2">
 {HEADER_STYLE}
+{FOOTER_STYLE}
 <script src="/site-details.js?v=2" defer></script>
 </head>
 <body class="nl-detail-page">
@@ -127,16 +129,13 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <a class="nl-back" href="/{lang}/#{section}">{labels['back_' + kind]}</a>
 {body}
 </main>
-<footer class="nl-detail-footer"><div class="nl-detail-wrap">
-<a class="nl-detail-logo" href="/{lang}/">NIVEL<span>LUX</span></a>
-<a href="tel:+34664791777">+34 664 791 777</a><a href="/{lang}/privacy/">{labels['privacy']}</a>
-</div></footer>
+{footer(lang, paths)}
 </body></html>
 """
 
 
 def quote_link(lang):
-    return f'<a class="nl-detail-cta" href="/{lang}/#estimate">{LABELS[lang]["quote"]}</a>'
+    return f'<a class="nl-detail-cta" href="/{lang}/#estimate">{CALCULATOR}{LABELS[lang]["quote"]}</a>'
 
 
 def service_page(lang, key, t):
