@@ -9,7 +9,7 @@ import json
 from urllib.parse import urlsplit
 
 from english_content import DETAIL_TEXT
-from site_languages import LANGUAGES, SITE, HEADER_STYLE, PHONE, alternates, language_picker
+from site_languages import LANGUAGES, SITE, HEADER_STYLE, header_phone, alternates, language_picker
 SERVICES = {
     'complex': 'turnkey-renovation',
     'consultation': 'individual-works',
@@ -118,7 +118,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <header class="nl-detail-header"><div class="nl-detail-wrap">
 <a class="nl-detail-logo" href="/{lang}/">NIVEL<span>LUX</span></a>
 <nav aria-label="{labels[kind]}"><a href="/{lang}/#services">{labels['services']}</a><a href="/{lang}/#portfolio">{labels['projects']}</a><a href="/{lang}/#contact">{labels['contact']}</a></nav>
-<div class="nl-header-tools">{PHONE}{language_picker(paths, lang)}</div>
+<div class="nl-header-tools">{header_phone(lang)}{language_picker(paths, lang)}</div>
 </div></header>
 <main class="nl-detail-wrap">
 <nav class="nl-crumbs" aria-label="{labels['home']} / {labels[kind]}"><ol>

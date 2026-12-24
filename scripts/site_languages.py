@@ -4,7 +4,17 @@ LANGUAGES = ('ru', 'es', 'uk', 'en')
 SITE = 'https://nivellux.com'
 NAMES = {'ru': 'Русский', 'es': 'Español', 'uk': 'Українська', 'en': 'English'}
 LANG_LABELS = {'ru': 'Язык сайта', 'es': 'Idioma del sitio', 'uk': 'Мова сайту', 'en': 'Site language'}
-PHONE = '<a class="nl-header-phone" href="tel:+34664791777">+34 664 791 777</a>'
+MAIN_PHONE = '+34 664 791 777'
+EN_PHONE = '+34 655 762 309'
+EN_CALL = {'ru': 'Звонки на английском', 'uk': 'Дзвінки англійською',
+           'es': 'Atención en inglés', 'en': 'Call us in English'}
+
+
+def header_phone(lang):
+    phone = EN_PHONE if lang == 'en' else MAIN_PHONE
+    return f'<a class="nl-header-phone" href="tel:{phone.replace(" ", "")}">{phone}</a>'
+
+
 HEADER_STYLE = '<link rel="stylesheet" href="/site-header.css?v=1">'
 
 

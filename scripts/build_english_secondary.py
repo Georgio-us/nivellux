@@ -4,7 +4,7 @@ from site_footer import footer, FOOTER_STYLE
 from html import escape
 import re
 from english_articles import ARTICLES
-from site_languages import LANGUAGES, SITE, HEADER_STYLE, PHONE, alternates, language_picker
+from site_languages import LANGUAGES, SITE, HEADER_STYLE, header_phone, alternates, language_picker
 
 PRIVACY = [
     ('Data controller', 'NIVELLUX OBRAS S.L. (tax ID B24746745), Plaça Num 71 Res Urb, 51A, Benicalap, 46025 València, Valencia. Email: nivellux.slu@gmail.com. Phone: +34 664 791 777.'),
@@ -24,7 +24,7 @@ def secondary_header(lang, paths):
     return (
         f'<header class="v4-secondary-header"><div class="v4-wrap"><a class="v4-secondary-logo" '
         f'href="/{lang}/" aria-label="NIVELLUX"><span>NIVEL</span>LUX</a>'
-        f'<div class="nl-header-tools">{PHONE}{language_picker(paths, lang)}</div></div></header>'
+        f'<div class="nl-header-tools">{header_phone(lang)}{language_picker(paths, lang)}</div></div></header>'
     )
 
 
