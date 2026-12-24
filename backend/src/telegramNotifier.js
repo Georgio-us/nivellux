@@ -30,6 +30,7 @@ const FIELD_VALUE_LABELS = {
   electro: 'Электрика',
   plumbing: 'Сантехника',
   plastering: 'Отделка',
+  cosmetic: 'Косметический ремонт',
   turnkey: 'Под ключ'
 };
 

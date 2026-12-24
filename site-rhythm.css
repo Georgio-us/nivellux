@@ -118,3 +118,23 @@
 @media (max-width: 355px) {
   .v4-process-list { grid-template-columns: 1fr; }
 }
+
+.v4-site .v4-hero-copy > p { margin-bottom: 18px; }
+.nl-hero-price {
+  color: #fff;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 24px;
+  text-shadow: 0 1px 5px #0009;
+}
+.nl-hero-price strong {
+  display: inline-block;
+  color: var(--v4-orange);
+  font-size: 1.25em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .nl-hero-price strong { display: block; font-size: 24px; }
+}

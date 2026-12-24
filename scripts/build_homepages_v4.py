@@ -23,13 +23,22 @@ def nav_items(d, mobile=False):
 def langs(lang):
     return language_links(home_paths, lang, compact=True)
 
+COSMETIC_RATE = 350
+COSMETIC = {
+    'es': ('Reforma estética', 'desde {rate} €/m²'),
+    'ru': ('Косметический ремонт', 'от {rate} €/м²'),
+    'uk': ('Косметичний ремонт', 'від {rate} €/м²'),
+    'en': ('Cosmetic renovation', 'from €{rate}/m²'),
+}
+
+
 def estimate_picker(lang):
     q = quick_copy[lang]
     estimate_help = {'ru': 'Укажите параметры — подготовим предварительный расчёт', 'es': 'Seleccione el inmueble, la superficie y el tipo de reforma. En el siguiente paso le pediremos sus datos de contacto.', 'uk': 'Вкажіть параметри, щоб запросити попередній кошторис', 'en': 'Start with the property, its size and the work you need.'}[lang]
     quote_fields = ''.join([
         quote_select(q['obj'], 'quick_object', ['apartment','house','commercial'], q['objects'], 1),
         quote_select(q['area'], 'quick_area', ['50','100','150','200','200+'], q['areas'], 2),
-        quote_select(q['work'], 'quick_work', ['turnkey','demolition','electro','plumbing','plastering'], q['works'], 3),
+        quote_select(q['work'], 'quick_work', ['turnkey','cosmetic','demolition','electro','plumbing','plastering'], [q['works'][0], COSMETIC[lang][0], *q['works'][1:]], 3),
     ])
     return f'''<form class="v4-quote" id="v4-quick-quote" aria-labelledby="quick-quote-title"><div class="v4-quote-heading"><span class="v4-quote-icon" aria-hidden="true">{CALCULATOR}</span><div><h2 id="quick-quote-title">{e(q['quote'])}</h2><p>{e(estimate_help)}</p></div></div><div class="v4-quote-fields">{quote_fields}</div><div class="v4-quote-action"><button type="submit">{e(q['send'])}<span aria-hidden="true">+</span></button><small>{e(q['note'])}</small></div></form>'''
 
@@ -91,6 +100,7 @@ def body(lang,d):
       <div class="v4-hero-copy">
         <h1 id="hero-title">{d['hero']}</h1>
         <p>{e(d['sub'])}</p>
+        <div class="nl-hero-price">{e(COSMETIC[lang][0])} <strong>{e(COSMETIC[lang][1].format(rate=COSMETIC_RATE))}</strong></div>
         <div class="v4-hero-primary">
           <button type="button" class="v4-open-calculator" aria-haspopup="dialog" aria-controls="estimate-modal">{CALCULATOR}{e(estimate_cta)}</button>
         </div>
@@ -153,6 +163,10 @@ for lang, data in copy.items():
             head, rest = path.read_text().split('<body', 1)
             tail = rest[rest.index('    <div id="privacy-modal"'):]
         tail = re.sub(r'<div id="estimate-picker" hidden><!-- estimate-picker -->.*?<!-- /estimate-picker -->\n\s*</div>\n\s*', '', tail, flags=re.S)
+        # English inherits the Russian form. Rebuild this option in the current locale.
+        tail = re.sub(r'^.*<input type="checkbox" name="works" value="cosmetic".*?\n', '', tail, flags=re.M)
+        cosmetic = f'<label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="cosmetic" class="accent-brand-accent w-5 h-5 rounded"><span>{e(COSMETIC[lang][0])}</span></label>'
+        tail = re.sub(r'^( +)(<label [^>]+><input type="checkbox" name="works" value="turnkey")', lambda m: m[1]+cosmetic+'\n'+m[0], tail, count=1, flags=re.M)
         marker = '<div id="estimate-form-container">'
         picker = '<div id="estimate-picker" hidden><!-- estimate-picker -->' + estimate_picker(lang) + '<!-- /estimate-picker -->\n            </div>'
         tail = tail.replace(marker, picker + '\n            ' + marker, 1)
@@ -163,7 +177,7 @@ for lang, data in copy.items():
         head = re.sub(r'(^    <link rel="canonical"[^\n]*\n)', lambda m: m[1] + '    ' + alternates(home_paths).replace('\n', '\n    ') + '\n', head, flags=re.M)
         head = re.sub(r'"inLanguage":\[[^]]+\]', '"inLanguage":' + json.dumps(LANGUAGES, separators=(',', ':')), head)
         head = re.sub(r'^    <link rel="stylesheet" href="/site-(?:rhythm|warm|v4|header)\.css\?v=[0-9]+">\n', '', head, flags=re.M)
-        styles = ['/styles.css?v=3', '/site-v4.css?v=10', '/site-warm.css?v=2', '/site-rhythm.css?v=1']
+        styles = ['/styles.css?v=3', '/site-v4.css?v=10', '/site-warm.css?v=2', '/site-rhythm.css?v=2']
         style_tags = '\n    '.join(f'<link rel="stylesheet" href="{href}">' for href in styles)
         head = head.replace('<link rel="stylesheet" href="/styles.css?v=3">', style_tags + '\n    ' + HEADER_STYLE + '\n    ' + FOOTER_STYLE)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
