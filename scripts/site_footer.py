@@ -1,6 +1,7 @@
 """Shared footer and estimate icon for all page templates."""
 
 from html import escape
+from price_guides import price_nav
 from site_copy import copy, detail_copy
 from site_languages import EN_CALL, EN_PHONE, language_links
 
@@ -42,7 +43,7 @@ def footer(lang, paths):
         {language_links(paths, lang, compact=True)}
       </nav>
     </div>
-    <div class="nl-footer-legal">
+    {price_nav() if lang == 'es' else ''}<div class="nl-footer-legal">
       <span>© 2026 NIVELLUX OBRAS S.L. · NIF B24746745</span>
       <a href="{home}privacy/">{escape(labels['privacy'])}</a>
       <span>{escape(labels['rights'])}</span>

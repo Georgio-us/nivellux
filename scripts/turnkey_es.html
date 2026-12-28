@@ -1,0 +1,58 @@
+<article class="turnkey">
+  <div class="nl-detail-intro">
+    <div>
+      <h1>Reformas integrales en Valencia</h1>
+      <p>Reformamos pisos y casas llave en mano. Coordinamos la distribución, las instalaciones y los acabados con un único equipo.</p>
+      <p><strong>Visita y medición gratuitas.</strong> Le entregamos el presupuesto por partidas en 24 horas tras la visita.</p>
+      <a class="nl-detail-cta" href="#estimate">{calculator}Pedir presupuesto</a>
+      <a class="turnkey-example" href="#precios">Ver ejemplo para 80 m²</a>
+    </div>
+    <img class="nl-detail-cover" src="{photo}" alt="Interior de la vivienda reformada en El Cabanyal, Valencia" fetchpriority="high">
+  </div>
+  <section class="nl-detail-section" id="precios">
+    <h2>¿Cuánto cuesta una reforma integral en Valencia?</h2>
+    <div class="turnkey-split">
+      <div>
+        <p>Para un piso de 80 m², el coste cambia si conserva la distribución o si mueve la cocina, abre el salón y renueva las instalaciones. Antes de comparar presupuestos, compruebe que incluyen las mismas partidas.</p>
+        <a class="turnkey-example" href="/es/blog/precios-reforma-valencia-2026/">Consultar la guía de precios por m²</a>
+      </div>
+      <div class="turnkey-panel">
+        <strong>Ejemplo de reforma con redistribución</strong>
+        <p class="turnkey-price">80 m² × 900 €/m² = 72.000 €</p>
+        <p>Ejemplo orientativo de nuestra guía de Valencia. La cifra final depende del estado de la vivienda, los materiales y el alcance de la obra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="nl-detail-section">
+    <h2>Qué incluye la reforma llave en mano</h2>
+    <ol class="nl-detail-steps">{items}</ol>
+  </section>
+  <section class="nl-detail-section turnkey-split">
+    <img class="nl-detail-cover" src="/assets/case_house/Title.jpeg" loading="lazy" alt="Piso reformado en Ruzafa">
+    <div>
+      <h2>Un piso en Ruzafa, de la demolición a la entrega</h2>
+      <p>En este edificio histórico conservamos el ladrillo caravista y cambiamos la distribución. Antes de colocar los suelos y las puertas ocultas, renovamos el cableado, las tuberías y el aire acondicionado.</p>
+      <p>Duración de esta obra: tres meses y medio.</p>
+      <a class="turnkey-example" href="/es/projects/ruzafa/">Ver el piso de Ruzafa</a>
+      <a class="turnkey-example" href="/es/projects/el-cabanyal/">Ver la reforma de una casa en El Cabanyal</a>
+    </div>
+  </section>
+  <section id="estimate" class="nl-detail-section turnkey-split">
+    <div>
+      <h2>Solicite un presupuesto para su vivienda</h2>
+      <p>Indique la superficie aproximada. Le llamaremos para conocer sus prioridades y acordar una visita.</p>
+      <a class="turnkey-example" href="tel:+34664791777">+34 664 791 777</a>
+      <a class="turnkey-example" href="https://wa.me/34664791777">Escribir por WhatsApp</a>
+    </div>
+    <form class="turnkey-panel" data-inline-estimate id="estimate-form" method="post" action="{api}/form/es">
+      <input type="hidden" name="page" value="turnkey">
+      <label>Vivienda<select name="object_type"><option value="apartment">Piso</option><option value="house">Casa o chalet</option></select></label>
+      <label>Superficie<select name="object_area" required><option value="">Seleccione la superficie</option><option value="50">Hasta 50 m²</option><option value="100">50–100 m²</option><option value="150">100–150 m²</option><option value="200">150–200 m²</option><option value="200+">Más de 200 m²</option></select></label>
+      <label>Nombre<input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+      <label>Teléfono<input name="phone" type="tel" autocomplete="tel" required placeholder="+34" minlength="7" maxlength="30"></label>
+      <a class="turnkey-example" href="/es/privacy/">Política de privacidad</a>
+      <button type="submit" class="nl-detail-cta">Solicitar presupuesto</button>
+    </form>
+    <p id="estimate-success" class="turnkey-panel" hidden tabindex="-1">Gracias por su solicitud. Le llamaremos para concretar la visita.</p>
+  </section>
+</article>

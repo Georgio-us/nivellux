@@ -113,7 +113,7 @@
   }
   .v4-header-right .v4-menu-toggle { width: 38px; min-height: 44px; }
   .v4-mobile-menu { top: 100%; }
-  .v4-mobile-menu > button { margin-top: 20px; }
+  .v4-mobile-menu > :is(button,.nl-open-estimate) { margin-top: 20px; }
 }
 @media (max-width: 380px) {
   .v4-header-inner {

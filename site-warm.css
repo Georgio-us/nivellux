@@ -36,8 +36,8 @@
 }
 .v4-site .v4-header-cta,
 .v4-site .v4-open-calculator,
-.v4-mobile-menu > button,
-.v4-scope-head button,
+.v4-mobile-menu > :is(button,.nl-open-estimate),
+.v4-scope-head :is(button,.nl-open-estimate),
 .v4-contact-quote,
 .v4-body [id$="-modal"] button.bg-brand-accent,
 .v4-body [id$="-modal"] button[type="submit"],
@@ -48,7 +48,7 @@
   border-radius: var(--nl-radius-small) !important;
 }
 .v4-site :is(.v4-header-cta, .v4-open-calculator, .v4-contact-quote):hover,
-.v4-scope-head button:hover,
+.v4-scope-head :is(button,.nl-open-estimate):hover,
 .v4-body [id$="-modal"] button[type="submit"]:hover {
   background: var(--nl-action-hover) !important;
   filter: none;
@@ -212,7 +212,7 @@
 .v4-planning :is(.v4-faq-intro, .v4-scope-head p, .v4-scope-list p) { color: var(--nl-muted); }
 .v4-planning .v4-faq-intro { max-width: 380px; margin: 12px 0 24px; }
 .v4-planning .v4-scope-head { margin-bottom: 24px; }
-.v4-planning .v4-scope-head button { margin-top: 22px; max-width: none; }
+.v4-planning .v4-scope-head :is(button,.nl-open-estimate) { margin-top: 22px; max-width: none; }
 .v4-scope-list { grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; gap: 14px; }
 .v4-planning .v4-scope-list li {
   min-height: 0;
@@ -367,7 +367,7 @@
   .v4-process-list small { font-size: 11px; }
   .v4-planning { grid-template-columns: 1fr; gap: 37px; padding: 20px; }
   .v4-planning .v4-faq { padding-top: 27px; border-top: 1px solid var(--nl-line); }
-  .v4-planning .v4-scope-head button { width: 100%; }
+  .v4-planning .v4-scope-head :is(button,.nl-open-estimate) { width: 100%; }
   .v4-planning .v4-faq-item button { min-height: 56px; padding-block: 13px; }
   .v4-article-list { grid-template-columns: 1fr; gap: 10px; }
   .v4-blog .v4-article { min-height: 72px; }
@@ -442,7 +442,7 @@
              .v4-services-head p, .v4-service-feature small, .v4-service-feature em,
              .v4-service-feature-points span, .v4-service-list-label, .v4-service-row small,
              .v4-service-row em, .v4-section-head p, .v4-process-list p,
-             .v4-process-list small, .v4-scope-head p, .v4-scope-head button,
+             .v4-process-list small, .v4-scope-head p, .v4-scope-head :is(button,.nl-open-estimate),
              .v4-scope-list p, .v4-faq-intro, .faq-content, .v4-text-link,
              .v4-contact p, .v4-contact-quote, .v4-contact-direct small,
              .v4-footer-brand p, .v4-footer-top a, .v4-footer-contact span, .v4-footer-top strong),

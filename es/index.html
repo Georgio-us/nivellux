@@ -27,33 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Подключаем иконки Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Подключаем Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#242423',   // Графит
-                            light: '#EEEBE6',  // Светло-серый
-                            accent: 'var(--v4-orange)', // Оранжевый акцент
-                            white: '#FFFFFF',
-                        }
-                    },
-                    borderRadius: {
-                        '4xl': '2rem',
-                        '5xl': '2.5rem',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/site-base.css">
     <link rel="stylesheet" href="/styles.css?v=3">
     <link rel="stylesheet" href="/site-v4.css?v=10">
     <link rel="stylesheet" href="/site-warm.css?v=2">
@@ -63,7 +37,7 @@
 </head>
 <body class="v4-body">
 <div class="v4-site">
-<header class="v4-header"><div class="v4-wrap v4-header-inner"><a href="/es/" aria-label="NIVELLUX" class="v4-logo"><span class="v4-wordmark"><span>NIVEL</span>LUX</span></a><nav class="v4-nav" aria-label="Navigation"><a class="" href="#services">Servicios</a><a class="" href="#portfolio">Proyectos</a><a class="" href="#process">Proceso</a><a class="" href="#contact">Contacto</a></nav><div class="v4-header-right"><div class="v4-langs"><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/es/" lang="es" hreflang="es" aria-current="page" class="is-active">ES</a><a href="/uk/" lang="uk" hreflang="uk">UK</a><a href="/en/" lang="en" hreflang="en">EN</a></div><a class="nl-header-phone" href="tel:+34664791777">+34 664 791 777</a><details class="nl-language-picker"><summary aria-label="Idioma del sitio: Español">ES</summary><nav aria-label="Idioma del sitio"><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/es/" lang="es" hreflang="es" aria-current="page" class="is-active">Español</a><a href="/uk/" lang="uk" hreflang="uk">Українська</a><a href="/en/" lang="en" hreflang="en">English</a></nav></details><button class="v4-header-cta nl-open-estimate" type="button"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</button><button id="mobile-menu-btn" class="v4-menu-toggle" type="button" aria-controls="mobile-menu-panel" aria-expanded="false" aria-label="Abrir menú"><span id="mobile-menu-icon-open-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span><span id="mobile-menu-icon-close-wrap" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span></button></div></div><div id="mobile-menu-panel" class="v4-mobile-menu hidden"><nav aria-label="Mobile navigation"><a class="mobile-nav-link" href="#services">Servicios</a><a class="mobile-nav-link" href="#portfolio">Proyectos</a><a class="mobile-nav-link" href="#process">Proceso</a><a class="mobile-nav-link" href="#contact">Contacto</a></nav><button class="nl-open-estimate" type="button"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto </button></div></header>
+<header class="v4-header"><div class="v4-wrap v4-header-inner"><a href="/es/" aria-label="NIVELLUX" class="v4-logo"><span class="v4-wordmark"><span>NIVEL</span>LUX</span></a><nav class="v4-nav" aria-label="Navigation"><a class="" href="#services">Servicios</a><a class="" href="#portfolio">Proyectos</a><a class="" href="#process">Proceso</a><a class="" href="#contact">Contacto</a></nav><div class="v4-header-right"><div class="v4-langs"><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/es/" lang="es" hreflang="es" aria-current="page" class="is-active">ES</a><a href="/uk/" lang="uk" hreflang="uk">UK</a><a href="/en/" lang="en" hreflang="en">EN</a></div><a class="nl-header-phone" href="tel:+34664791777">+34 664 791 777</a><details class="nl-language-picker"><summary aria-label="Idioma del sitio: Español">ES</summary><nav aria-label="Idioma del sitio"><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/es/" lang="es" hreflang="es" aria-current="page" class="is-active">Español</a><a href="/uk/" lang="uk" hreflang="uk">Українська</a><a href="/en/" lang="en" hreflang="en">English</a></nav></details><a href="#estimate" class="v4-header-cta nl-open-estimate"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</a><button id="mobile-menu-btn" class="v4-menu-toggle" type="button" aria-controls="mobile-menu-panel" aria-expanded="false" aria-label="Abrir menú"><span id="mobile-menu-icon-open-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span><span id="mobile-menu-icon-close-wrap" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></span></button></div></div><div id="mobile-menu-panel" class="v4-mobile-menu hidden"><nav aria-label="Mobile navigation"><a class="mobile-nav-link" href="#services">Servicios</a><a class="mobile-nav-link" href="#portfolio">Proyectos</a><a class="mobile-nav-link" href="#process">Proceso</a><a class="mobile-nav-link" href="#contact">Contacto</a></nav><a href="#estimate" class="nl-open-estimate"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto </a></div></header>
 <main>
 <section class="v4-hero" aria-labelledby="hero-title">
   <div class="v4-hero-scene">
@@ -79,7 +53,7 @@
         <p>Reformas integrales y parciales de pisos, casas y locales. Visita y medición gratuitas. Presupuesto gratis en 24 horas.</p>
         <div class="nl-hero-price">Reforma estética <strong>desde 350 €/m²</strong></div>
         <div class="v4-hero-primary">
-          <button type="button" class="v4-open-calculator" aria-haspopup="dialog" aria-controls="estimate-modal"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</button>
+          <a href="#estimate" class="v4-open-calculator" aria-haspopup="dialog" aria-controls="estimate-modal"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</a>
         </div>
       </div>
     </div>
@@ -93,11 +67,11 @@
 <section id="portfolio" class="v4-portfolio" aria-labelledby="portfolio-title"><div class="v4-wrap"><div class="v4-section-head"><h2 id="portfolio-title">Proyectos realizados</h2></div><div class="v4-project-grid"><a class="v4-project" href="/es/projects/el-cabanyal/" aria-label="Ver proyecto: Casa • El Cabanyal"><img src="/assets/case_townhouse/second.jpeg" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Casa • El Cabanyal</span></span></a><a class="v4-project" href="/es/projects/ruzafa/" aria-label="Ver proyecto: Piso • Ruzafa"><img src="/assets/case_house/Title.jpeg" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Piso • Ruzafa</span></span></a><a class="v4-project" href="/es/projects/pasqual-sheila/" aria-label="Ver proyecto: Restaurante • Valencia"><img src="/assets/case_sheila/fourth.jpg" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Restaurante • Valencia</span></span></a><a class="v4-project" href="/es/projects/misha/" aria-label="Ver proyecto: Salón de belleza • Valencia"><img src="/assets/case_misha/fifth.jpg" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Salón de belleza • Valencia</span></span></a><a class="v4-project" href="/es/projects/ciutat-vella/" aria-label="Ver proyecto: Apartamento · Ciutat Vella"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=960&amp;q=80" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Apartamento · Ciutat Vella</span><small class="v4-case-stock">Imagen ilustrativa</small></span></a><a class="v4-project" href="/es/projects/leixample/" aria-label="Ver proyecto: Piso · L’Eixample"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&amp;fit=crop&amp;w=960&amp;q=80" loading="lazy" decoding="async" alt=""><span class="v4-project-caption"><span>Piso · L’Eixample</span><small class="v4-case-stock">Imagen ilustrativa</small></span></a></div></div></section>
 <section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><div><h2 id="process-title">Cómo trabajamos</h2><p>De la primera idea al espacio terminado. Acordamos cada etapa de antemano para que sepa qué sucede en la obra.</p></div></div><ol class="v4-process-list"><li><span>01</span><h3>Definimos el objetivo</h3><p>Escuchamos sus necesidades y analizamos el espacio.</p><small>Resultado: objetivo definido</small></li><li><span>02</span><h3>Preparamos el presupuesto</h3><p>Detallamos los trabajos y sus fases.</p><small>Resultado: alcance de obra</small></li><li><span>03</span><h3>Realizamos la obra</h3><p>Coordinamos el equipo y los materiales.</p><small>Resultado: fases ejecutadas</small></li><li><span>04</span><h3>Revisamos la entrega</h3><p>Revisamos juntos el resultado.</p><small>Resultado: espacio revisado</small></li></ol></div></section>
 <div class="v4-planning-band"><div class="v4-wrap v4-planning">
-<section class="v4-scope" aria-labelledby="scope-title"><div class="v4-wrap"><div class="v4-scope-head"><div><h2 id="scope-title">Cómo preparamos su presupuesto</h2><p>Primero estudiamos el inmueble y el alcance de la obra. Así podrá comparar soluciones y decidir antes de empezar.</p></div><button class="nl-open-estimate" type="button"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</button></div><ol class="v4-scope-list"><li><span>01</span><strong>Inmueble</strong><p>Tipo de espacio, superficie y estado actual.</p></li><li><span>02</span><strong>Trabajos</strong><p>Fases necesarias: trabajos concretos o reforma integral.</p></li><li><span>03</span><strong>Materiales</strong><p>Preferencias de acabados y decisiones que afectan a la obra.</p></li><li><span>04</span><strong>Orden</strong><p>Secuencia de fases y aspectos que debemos acordar.</p></li></ol></div></section>
-<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">Preguntas frecuentes</h2><p class="v4-faq-intro">Respuestas breves antes de hablar. Si su caso es especial, lo estudiamos juntos.</p></div><div class="v4-faq-list"><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Cómo puedo pedir un presupuesto?</span><span aria-hidden="true">+</span></button><div class="faq-content">Indique el tipo de inmueble, la superficie y los trabajos en el formulario. Nos pondremos en contacto con usted para concretar los detalles y preparar el presupuesto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Puedo contratar solo una parte de la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Sí. Podemos estudiar una fase concreta, como demolición, electricidad, fontanería o acabados, según sus necesidades.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Cuándo se define el alcance de la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Después de conocer el inmueble y su estado. Antes de empezar, revisamos las fases y lo que incluye el presupuesto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Qué pasa si cambian mis planes durante la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Hablamos de los cambios por separado y aclaramos cómo afectan a los trabajos, materiales y fases.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿También reforman locales comerciales?</span><span aria-hidden="true">+</span></button><div class="faq-content">Sí. Estudiamos el uso del local, la obra prevista y las necesidades técnicas del proyecto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Por dónde empiezo si aún no tengo proyecto?</span><span aria-hidden="true">+</span></button><div class="faq-content">Cuéntenos qué espacio quiere conseguir y qué sabe del inmueble. Le ayudaremos a definir el siguiente paso.</div></div></div></div></section>
+<section class="v4-scope" aria-labelledby="scope-title"><div class="v4-wrap"><div class="v4-scope-head"><div><h2 id="scope-title">Cómo preparamos su presupuesto</h2><p>Primero estudiamos el inmueble y el alcance de la obra. Así podrá comparar soluciones y decidir antes de empezar.</p></div><a href="#estimate" class="nl-open-estimate"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</a></div><ol class="v4-scope-list"><li><span>01</span><strong>Inmueble</strong><p>Tipo de espacio, superficie y estado actual.</p></li><li><span>02</span><strong>Trabajos</strong><p>Fases necesarias: trabajos concretos o reforma integral.</p></li><li><span>03</span><strong>Materiales</strong><p>Preferencias de acabados y decisiones que afectan a la obra.</p></li><li><span>04</span><strong>Orden</strong><p>Secuencia de fases y aspectos que debemos acordar.</p></li></ol></div></section>
+<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">Preguntas frecuentes</h2><p class="v4-faq-intro">Respuestas breves antes de hablar. Si su caso es especial, lo estudiamos juntos.</p><a class="v4-text-link" href="/es/precios/">¿Cuánto cuesta reformar un piso o una casa?</a></div><div class="v4-faq-list"><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Cómo puedo pedir un presupuesto?</span><span aria-hidden="true">+</span></button><div class="faq-content">Indique el tipo de inmueble, la superficie y los trabajos en el formulario. Nos pondremos en contacto con usted para concretar los detalles y preparar el presupuesto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Puedo contratar solo una parte de la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Sí. Podemos estudiar una fase concreta, como demolición, electricidad, fontanería o acabados, según sus necesidades.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Cuándo se define el alcance de la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Después de conocer el inmueble y su estado. Antes de empezar, revisamos las fases y lo que incluye el presupuesto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Qué pasa si cambian mis planes durante la obra?</span><span aria-hidden="true">+</span></button><div class="faq-content">Hablamos de los cambios por separado y aclaramos cómo afectan a los trabajos, materiales y fases.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿También reforman locales comerciales?</span><span aria-hidden="true">+</span></button><div class="faq-content">Sí. Estudiamos el uso del local, la obra prevista y las necesidades técnicas del proyecto.</div></div><div class="faq-item v4-faq-item"><button type="button" aria-expanded="false"><span>¿Por dónde empiezo si aún no tengo proyecto?</span><span aria-hidden="true">+</span></button><div class="faq-content">Cuéntenos qué espacio quiere conseguir y qué sabe del inmueble. Le ayudaremos a definir el siguiente paso.</div></div></div></div></section>
 </div></div>
 <section id="blog" class="v4-blog" aria-labelledby="blog-title"><div class="v4-wrap v4-blog-grid"><div><h2 id="blog-title">Ideas y consejos</h2><a href="/es/blog/" class="v4-text-link">Todos los artículos</a></div><div class="v4-article-list"><a class="v4-article" href="/es/blog/precios-reforma-valencia-2026/"><span class="v4-article-no">01</span><strong>Precios de reforma en Valencia: análisis de un presupuesto</strong></a><a class="v4-article" href="/es/blog/licencia-reforma-valencia-2026-guia/"><span class="v4-article-no">02</span><strong>Licencias de reforma en Valencia</strong></a></div></div></section>
-<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">¿TIENE UN ESPACIO EN MENTE?</span><h2 id="contact-title">Hablemos de su proyecto.</h2><p>Vivienda o local comercial: empezamos por su objetivo y concretamos lo necesario para preparar el presupuesto.</p><button class="v4-contact-quote nl-open-estimate" type="button"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</button></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>Llamar</small><strong>+34 664 791 777</strong></a><a href="tel:+34655762309"><small>Atención en inglés</small><strong>+34 655 762 309</strong></a><a href="https://wa.me/34664791777" rel="noopener noreferrer" target="_blank"><small>WhatsApp</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>Escribir por email</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
+<section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">¿TIENE UN ESPACIO EN MENTE?</span><h2 id="contact-title">Hablemos de su proyecto.</h2><p>Vivienda o local comercial: empezamos por su objetivo y concretamos lo necesario para preparar el presupuesto.</p><a href="#estimate" class="v4-contact-quote nl-open-estimate"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg>Pedir presupuesto</a></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>Llamar</small><strong>+34 664 791 777</strong></a><a href="tel:+34655762309"><small>Atención en inglés</small><strong>+34 655 762 309</strong></a><a href="https://wa.me/34664791777" rel="noopener noreferrer" target="_blank"><small>WhatsApp</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>Escribir por email</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
 </main><footer class="nl-footer">
   <div class="nl-footer-inner">
     <div class="nl-footer-grid">
@@ -122,7 +96,9 @@
         <a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/es/" lang="es" hreflang="es" aria-current="page" class="is-active">ES</a><a href="/uk/" lang="uk" hreflang="uk">UK</a><a href="/en/" lang="en" hreflang="en">EN</a>
       </nav>
     </div>
-    <div class="nl-footer-legal">
+    <nav class="nl-prices" aria-label="Precios de reformas">
+    <div><strong><a href="/es/precios/">Precios de reformas</a></strong><a href="/es/precios/villa-llave-en-mano/">Reforma de villa llave en mano</a><a href="/es/precios/reforma-estetica/">Reforma estética por m²</a></div>
+    <div><strong>Pisos</strong><a href="/es/precios/piso-valencia/" aria-label="Pisos en Valencia">Valencia</a><a href="/es/precios/piso-alicante/" aria-label="Pisos en Alicante">Alicante</a><a href="/es/precios/piso-benidorm/" aria-label="Pisos en Benidorm">Benidorm</a><a href="/es/precios/piso-torrevieja/" aria-label="Pisos en Torrevieja">Torrevieja</a><a href="/es/precios/piso-torrent/" aria-label="Pisos en Torrent">Torrent</a><a href="/es/precios/piso-paterna/" aria-label="Pisos en Paterna">Paterna</a></div><div><strong>Casas</strong><a href="/es/precios/casa-valencia/" aria-label="Casas en Valencia">Valencia</a><a href="/es/precios/casa-alicante/" aria-label="Casas en Alicante">Alicante</a><a href="/es/precios/casa-benidorm/" aria-label="Casas en Benidorm">Benidorm</a><a href="/es/precios/casa-torrevieja/" aria-label="Casas en Torrevieja">Torrevieja</a><a href="/es/precios/casa-torrent/" aria-label="Casas en Torrent">Torrent</a><a href="/es/precios/casa-paterna/" aria-label="Casas en Paterna">Paterna</a></div></nav><div class="nl-footer-legal">
       <span>© 2026 NIVELLUX OBRAS S.L. · NIF B24746745</span>
       <a href="/es/privacy/">Política de privacidad</a>
       <span>Todos los derechos reservados.</span>
@@ -130,72 +106,27 @@
   </div>
 </footer>
 </div>
-    <div id="privacy-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closePrivacyModal()"></div>
-        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-4xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button type="button" onclick="closePrivacyModal()" class="absolute top-6 right-6 text-gray-400 hover:text-brand-accent transition">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
-            <h3 class="text-3xl font-bold mb-4 text-brand-dark pr-8">Política de privacidad</h3>
-            <div class="space-y-4 text-sm text-gray-600 leading-relaxed">
-                <p><strong>Responsable del tratamiento:</strong> NIVELLUX OBRAS S.L. (NIF: B24746745), Plaça Num 71 Res Urb, 51A, Benicalap, 46025 València, Valencia. Email: nivellux.slu@gmail.com. Teléfono: +34 664 791 777.</p>
-                <p><strong>Datos que recopilamos:</strong> nombre, teléfono, email y comentario enviado a través de los formularios del sitio web.</p>
-                <p><strong>Finalidad:</strong> gestión de solicitudes, elaboración de presupuestos, contacto comercial y seguimiento del servicio solicitado.</p>
-                <p><strong>Base jurídica:</strong> consentimiento del usuario y medidas precontractuales solicitadas por el interesado.</p>
-                <p><strong>Plazo de conservación:</strong> 12 meses o el periodo legalmente exigido, el que resulte mayor.</p>
-                <p><strong>Destinatarios:</strong> uso interno de la empresa y su sistema CRM para la gestión de clientes y solicitudes. No se venden datos a terceros.</p>
-                <p><strong>Cookies y analítica:</strong> este sitio puede usar cookies, Google Tag Manager, Google Analytics y píxeles publicitarios (incluido Meta) para medir tráfico y optimizar campañas.</p>
-                <p><strong>Derechos del usuario:</strong> puede solicitar acceso, rectificación, supresión, oposición o limitación del tratamiento escribiendo a nivellux.slu@gmail.com.</p>
-            </div>
-        </div>
-    </div>
-
-
-    <div id="consultation-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeConsultationModal()"></div>
-        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-md relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button onclick="closeConsultationModal()" class="absolute top-6 right-6 text-gray-400 hover:text-brand-accent transition"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <div id="consultation-form-container">
-                <h3 class="text-3xl font-bold mb-2 text-brand-dark" data-i18n="modal_consult_title">Solicitar consulta</h3>
-                <p class="text-gray-500 mb-8 text-sm" data-i18n="modal_consult_desc">Deje sus datos de contacto y nuestro especialista se comunicará con usted en breve.</p>
-                <form id="consultation-form" class="space-y-6">
-                    <div class="space-y-4">
-                        <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition">
-                        <input type="tel" required placeholder="+34 XXX XXX XXX" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition">
-                    </div>
-                    <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 mt-4" data-i18n="btn_send">Enviar</button>
-                </form>
-            </div>
-            <div id="consultation-success" class="hidden flex-col items-center justify-center py-10 text-center">
-                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-6"><i data-lucide="check" class="w-10 h-10"></i></div>
-                <h3 class="text-2xl font-bold text-brand-dark mb-2" data-i18n="modal_success_title">¡Gracias por su solicitud!</h3>
-                <p class="text-gray-500 text-sm max-w-sm" data-i18n="modal_success_desc_short">Nuestro gerente se pondrá en contacto con usted en breve.</p>
-            </div>
-        </div>
-    </div>
-
-    <div id="estimate-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeEstimateModal()"></div>
+<div id="estimate"><div id="estimate-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" data-close-estimate></div>
         <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-2xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button onclick="closeEstimateModal()" class="absolute top-6 right-6 text-gray-400 hover:text-brand-accent transition"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <div id="estimate-picker" hidden><!-- estimate-picker --><form class="v4-quote" id="v4-quick-quote" aria-labelledby="quick-quote-title"><div class="v4-quote-heading"><span class="v4-quote-icon" aria-hidden="true"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg></span><div><h2 id="quick-quote-title">Solicitar presupuesto</h2><p>Seleccione el inmueble, la superficie y el tipo de reforma. En el siguiente paso le pediremos sus datos de contacto.</p></div></div><div class="v4-quote-fields"><label class="v4-quote-field"><span class="v4-quote-field-label"><b>01</b> Inmueble</span><select name="quick_object" aria-label="Inmueble"><option value="apartment">Piso</option><option value="house">Casa</option><option value="commercial">Local</option></select></label><label class="v4-quote-field"><span class="v4-quote-field-label"><b>02</b> Superficie</span><select name="quick_area" aria-label="Superficie"><option value="50">Hasta 50 m²</option><option value="100">50–100 m²</option><option value="150">100–150 m²</option><option value="200">150–200 m²</option><option value="200+">200+ m²</option></select></label><label class="v4-quote-field"><span class="v4-quote-field-label"><b>03</b> Trabajos</span><select name="quick_work" aria-label="Trabajos"><option value="turnkey">Integral</option><option value="cosmetic">Reforma estética</option><option value="demolition">Demolición</option><option value="electro">Electricidad</option><option value="plumbing">Fontanería</option><option value="plastering">Acabados</option></select></label></div><div class="v4-quote-action"><button type="submit">Continuar<span aria-hidden="true">+</span></button><small>Responderemos tras concretar los detalles</small></div></form><!-- /estimate-picker -->
-            </div>
+            <button data-close-estimate class="absolute top-6 right-6 text-gray-400 hover:text-brand-accent transition"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+            <div id="estimate-picker" hidden><form class="v4-quote" id="v4-quick-quote" aria-labelledby="quick-quote-title"><div class="v4-quote-heading"><span class="v4-quote-icon" aria-hidden="true"><svg class="nl-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M7.5 6h9v3h-9zM8 13h.2M12 13h.2M16 13h.2M8 17h.2M12 17h.2M16 17h.2"/></svg></span><div><h2 id="quick-quote-title">Solicitar presupuesto</h2><p>Seleccione el inmueble, la superficie y el tipo de reforma. En el siguiente paso le pediremos sus datos de contacto.</p></div></div><div class="v4-quote-fields"><label class="v4-quote-field"><span class="v4-quote-field-label"><b>01</b> Inmueble</span><select name="quick_object" aria-label="Inmueble"><option value="apartment">Piso</option><option value="house">Casa</option><option value="commercial">Local</option></select></label><label class="v4-quote-field"><span class="v4-quote-field-label"><b>02</b> Superficie</span><select name="quick_area" aria-label="Superficie"><option value="50">Hasta 50 m²</option><option value="100">50–100 m²</option><option value="150">100–150 m²</option><option value="200">150–200 m²</option><option value="200+">200+ m²</option></select></label><label class="v4-quote-field"><span class="v4-quote-field-label"><b>03</b> Trabajos</span><select name="quick_work" aria-label="Trabajos"><option value="turnkey">Integral</option><option value="cosmetic">Reforma estética</option><option value="demolition">Demolición</option><option value="electro">Electricidad</option><option value="plumbing">Fontanería</option><option value="plastering">Acabados</option></select></label></div><div class="v4-quote-action"><button type="submit">Continuar<span aria-hidden="true">+</span></button><small>Responderemos tras concretar los detalles</small></div></form></div>
             <div id="estimate-form-container">
-                <h3 class="text-3xl font-bold mb-2 text-brand-dark" data-i18n="modal_title">Pedir presupuesto</h3>
-                <p class="text-gray-500 mb-8 text-sm" data-i18n="modal_desc">Indique los parámetros de su propiedad y nos pondremos en contacto con usted para calcular el coste detallado.</p>
-                <form id="estimate-form" class="space-y-6">
+                <h3 class="text-3xl font-bold mb-2 text-brand-dark">Pedir presupuesto</h3>
+                <p class="text-gray-500 mb-8 text-sm" data-i18n="modal_desc">Déjenos su nombre y teléfono. Le llamaremos para concretar los trabajos y preparar su presupuesto.</p>
+                <form id="estimate-form" action="https://nivellux-production.up.railway.app/api/leads/form/es" method="post" class="space-y-6">
                     <div>
-                        <h4 class="font-bold text-brand-dark mb-3 text-sm" data-i18n="modal_type">Tipo de propiedad</h4>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">Tipo de propiedad</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="apartment" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium" data-i18n="modal_type_1">Piso</span></label>
-                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="house" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium" data-i18n="modal_type_2">Chalet / Villa</span></label>
-                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="commercial" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium" data-i18n="modal_type_3">Local comercial</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="apartment" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium">Piso</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="house" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">Casa o chalet</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="commercial" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">Local comercial</span></label>
                         </div>
                     </div>
                     <div>
-                        <h4 class="font-bold text-brand-dark mb-3 text-sm" data-i18n="modal_area">Superficie (m²)</h4>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">Superficie (m²)</h4>
                         <div class="flex flex-wrap gap-3">
-                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="50" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium">До 50</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="50" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium">Hasta 50 m²</span></label>
                             <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="100" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">50 - 100</span></label>
                             <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="150" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">100 - 150</span></label>
                             <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="200" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">150 - 200</span></label>
@@ -203,262 +134,35 @@
                         </div>
                     </div>
                     <div>
-                        <h4 class="font-bold text-brand-dark mb-3 text-sm" data-i18n="modal_works">Trabajos previstos</h4>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">Trabajos previstos</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="demolition" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700" data-i18n="modal_work_1">Demoliciones</span></label>
-                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="electro" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700" data-i18n="modal_work_2">Electricidad</span></label>
-                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plumbing" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700" data-i18n="modal_work_3">Fontanería</span></label>
-                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plastering" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700" data-i18n="modal_work_4">Albañilería y pintura</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="demolition" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">Demoliciones</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="electro" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">Electricidad</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plumbing" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">Fontanería</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plastering" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">Albañilería y pintura</span></label>
                             <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="cosmetic" class="accent-brand-accent w-5 h-5 rounded"><span>Reforma estética</span></label>
-                            <label class="cursor-pointer flex items-center gap-3 sm:col-span-2 mt-2 bg-brand-light p-3 rounded-xl border border-transparent hover:border-brand-accent transition"><input type="checkbox" name="works" value="turnkey" class="accent-brand-accent w-5 h-5 rounded" id="turnkey-checkbox"><span class="text-sm font-bold text-brand-dark" data-i18n="modal_work_5">Quiero una reforma integral (todo incluido)</span></label>
+                            <label class="cursor-pointer flex items-center gap-3 sm:col-span-2 mt-2 bg-brand-light p-3 rounded-xl border border-transparent hover:border-brand-accent transition"><input type="checkbox" name="works" value="turnkey" class="accent-brand-accent w-5 h-5 rounded" id="turnkey-checkbox"><span class="text-sm font-bold text-brand-dark">Reforma integral</span></label>
                         </div>
                     </div>
                     <div>
                         <h4 class="font-bold text-brand-dark mb-3 text-sm" data-i18n="modal_contacts">Sus datos</h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition">
-                            <input type="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition">
+                            <label class="v4-contact-field">Su nombre<input type="text" name="name" maxlength="100" autocomplete="name" required placeholder="Su nombre" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition"></label>
+                            <label class="v4-contact-field">Teléfono<input type="tel" name="phone" minlength="7" maxlength="30" autocomplete="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition"></label>
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 mt-4" data-i18n="modal_btn">Solicitar presupuesto</button>
+                    <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 mt-4">Solicitar presupuesto</button>
                 </form>
             </div>
             <div id="estimate-success" class="hidden flex-col items-center justify-center py-10 text-center">
-                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-6"><i data-lucide="check" class="w-10 h-10"></i></div>
-                <h3 class="text-2xl font-bold text-brand-dark mb-2" data-i18n="modal_success_title">¡Gracias por su solicitud!</h3>
-                <p class="text-gray-500 text-sm max-w-sm" data-i18n="modal_success_desc">Hemos recibido los datos de su propiedad. Nuestro comercial se pondrá en contacto con usted en breve para comentar los detalles.</p>
-                <button onclick="closeEstimateModal()" class="mt-8 bg-brand-light text-brand-dark px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition" data-i18n="btn_close">Cerrar</button>
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
+                <h3 class="text-2xl font-bold text-brand-dark mb-2">¡Gracias por su solicitud!</h3>
+                <p class="text-gray-500 text-sm max-w-sm">Hemos recibido los datos de su propiedad. Nuestro comercial se pondrá en contacto con usted en breve para comentar los detalles.</p>
+                <button data-close-estimate class="mt-8 bg-brand-light text-brand-dark px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition">Cerrar</button>
             </div>
         </div>
     </div>
-
-    <div id="design-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeDesignModal()"></div>
-        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-3xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button onclick="closeDesignModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight" data-i18n="modal_design_title">Diseño de interiores</h3>
-            <p class="text-gray-600 mb-8 leading-relaxed" data-i18n="modal_design_desc">Creamos no solo imágenes bonitas, sino proyectos técnicos pensados al milímetro. Nuestro diseño es una guía detallada para los constructores que elimina errores y garantiza una coincidencia del 100% con su idea original.</p>
-            <h4 class="text-xl font-bold mb-4 text-brand-dark" data-i18n="modal_design_process_title">Cómo trabajamos:</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_design_step_1">1. Distribución del espacio</h5><p class="text-sm text-gray-600" data-i18n="modal_design_step_1_desc">Trabajamos la ergonomía y la distribución de los muebles teniendo en cuenta sus hábitos diarios.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_design_step_2">2. Visualización 3D</h5><p class="text-sm text-gray-600" data-i18n="modal_design_step_2_desc">Creamos renders fotorrealistas del futuro interior para que pueda ver su casa antes de empezar las obras.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_design_step_3">3. Documentación técnica</h5><p class="text-sm text-gray-600" data-i18n="modal_design_step_3_desc">Preparamos planos detallados, alzados y esquemas de electricidad y fontanería para el equipo de construcción.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_design_step_4">4. Equipamiento</h5><p class="text-sm text-gray-600" data-i18n="modal_design_step_4_desc">Seleccionamos materiales, iluminación y mobiliario reales ajustándonos estrictamente al presupuesto acordado.</p></div>
-            </div>
-            <button onclick="closeDesignModal(); openConsultationModal();" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-md"><span data-i18n="modal_design_cta">Encargar proyecto de diseño</span><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
-        </div>
-    </div>
-
-    <div id="engineering-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeEngineeringModal()"></div>
-        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-3xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button onclick="closeEngineeringModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight" data-i18n="modal_eng_title">Redes de ingeniería</h3>
-            <p class="text-gray-600 mb-8 leading-relaxed" data-i18n="modal_eng_desc">Las instalaciones fiables son el sistema circulatorio de su casa. Diseñamos e instalamos electricidad, fontanería, calefacción y ventilación cumpliendo estrictamente la normativa europea (REBT, CTE).</p>
-            <h4 class="text-xl font-bold mb-4 text-brand-dark" data-i18n="modal_eng_process_title">Qué incluyen nuestros servicios:</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_eng_step_1">1. Instalación eléctrica</h5><p class="text-sm text-gray-600" data-i18n="modal_eng_step_1_desc">Diseño de cuadros de distribución, nuevo cableado, instalación de enchufes y automáticos de protección fiables.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_eng_step_2">2. Fontanería y saneamiento</h5><p class="text-sm text-gray-600" data-i18n="modal_eng_step_2_desc">Montaje de sistemas de colectores, sustitución de tuberías por polietileno reticulado o multicapa, protección contra fugas.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_eng_step_3">3. Calefacción y clima</h5><p class="text-sm text-gray-600" data-i18n="modal_eng_step_3_desc">Instalación de sistemas de aerotermia de alta eficiencia, suelo radiante, aire acondicionado por conductos y ventilación.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_eng_step_4">4. Redes de datos y seguridad</h5><p class="text-sm text-gray-600" data-i18n="modal_eng_step_4_desc">Cableado de internet (fibra óptica), instalación de sistemas de videovigilancia y alarmas de seguridad.</p></div>
-            </div>
-            <button onclick="closeEngineeringModal(); openConsultationModal();" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-md"><span data-i18n="modal_eng_cta">Calcular coste de instalaciones</span><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
-        </div>
-    </div>
-
-    <div id="smarthome-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeSmartHomeModal()"></div>
-        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-3xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
-            <button onclick="closeSmartHomeModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight" data-i18n="modal_sh_title">Domótica (Smart Home)</h3>
-            <p class="text-gray-600 mb-8 leading-relaxed" data-i18n="modal_sh_desc">Haga su vida más cómoda y segura con sistemas de automatización avanzados. Colaboramos con los principales fabricantes y configuramos el sistema 'llave en mano', desde el proyecto hasta la app en su móvil.</p>
-            <h4 class="text-xl font-bold mb-4 text-brand-dark" data-i18n="modal_sh_process_title">Capacidades de la domótica:</h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_sh_step_1">1. Iluminación inteligente</h5><p class="text-sm text-gray-600" data-i18n="modal_sh_step_1_desc">Control de luces con el móvil o voz. Creación de escenas cómodas (por ejemplo, botón 'Apagar todo' al salir).</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_sh_step_2">2. Control de clima</h5><p class="text-sm text-gray-600" data-i18n="modal_sh_step_2_desc">Mantenimiento automático de la temperatura y humedad ideales en cada habitación para máximo confort y ahorro.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_sh_step_3">3. Seguridad y accesos</h5><p class="text-sm text-gray-600" data-i18n="modal_sh_step_3_desc">Integración de sensores de fugas, humo, cerraduras inteligentes y cámaras con alertas instantáneas al móvil.</p></div>
-                <div class="bg-brand-light p-5 rounded-2xl border border-transparent hover:border-brand-accent/30 transition"><h5 class="font-bold text-brand-dark mb-2" data-i18n="modal_sh_step_4">4. Persianas y multimedia</h5><p class="text-sm text-gray-600" data-i18n="modal_sh_step_4_desc">Apertura automática de persianas por la mañana e integración de sistemas de audio o cine en casa en el ecosistema.</p></div>
-            </div>
-            <button onclick="closeSmartHomeModal(); openConsultationModal();" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 shadow-md"><span data-i18n="modal_sh_cta">Más información sobre domótica</span><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
-        </div>
-    </div>
-
-    <div id="complex-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeComplexModal()"></div>
-        <div class="bg-white rounded-[32px] w-full max-w-5xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4 flex flex-col">
-            <button onclick="closeComplexModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <div class="p-6 md:p-10 md:pb-0">
-                <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight pr-8" data-i18n="modal_comp_title">Reforma integral llave en mano</h3>
-                <p class="text-gray-600 leading-relaxed max-w-3xl" data-i18n="modal_comp_desc">Asumimos toda la responsabilidad de su reforma. Desde el primer boceto hasta la colocación de los muebles. Obtendrá una vivienda lista sin estrés ni necesidad de visitar la obra a diario.</p>
-            </div>
-            <div class="flex flex-col md:flex-row p-6 md:p-10 pt-6 gap-10">
-                <div class="w-full md:w-1/2">
-                    <h4 class="text-xl font-bold mb-6 text-brand-dark" data-i18n="modal_comp_process_title">Fases de trabajo:</h4>
-                    <div class="space-y-0">
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0">1</div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comp_step_1">Demoliciones y tabiquería</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comp_step_1_desc">Derribo de estructuras antiguas, retirada de escombros y construcción de nuevos tabiques.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0">2</div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comp_step_2">Instalaciones</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comp_step_2_desc">Montaje de electricidad, fontanería, saneamiento y sistemas de climatización.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0">3</div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comp_step_3">Albañilería y preparación</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comp_step_3_desc">Nivelación de paredes (yeso), soleras para suelos e instalación de pladur.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0">4</div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comp_step_4">Acabados</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comp_step_4_desc">Alicatados, pintura de paredes, colocación de pavimentos y rodapiés.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0">5</div><div class="w-0.5 h-4 bg-transparent my-1"></div></div><div class="pb-2"><h5 class="font-bold text-brand-dark" data-i18n="modal_comp_step_5">Finalización</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comp_step_5_desc">Instalación de enchufes, luminarias, sanitarios, puertas y limpieza final.</p></div></div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2">
-                    <div class="bg-brand-light p-8 rounded-[24px] h-full flex flex-col justify-center border border-gray-200 shadow-sm">
-                        <div id="complex-form-container">
-                            <h4 class="text-2xl font-bold text-brand-dark mb-2" data-i18n="modal_comp_form_title">Obtener presupuesto</h4>
-                            <p class="text-sm text-gray-600 mb-6" data-i18n="modal_comp_form_desc">Deje su solicitud y calcularemos el coste estimado de su reforma de forma gratuita.</p>
-                            <form id="complex-form" class="space-y-4">
-                                <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <input type="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-md mt-2" data-i18n="btn_send">Enviar</button>
-                            </form>
-                        </div>
-                        <div id="complex-success" class="hidden flex-col items-center justify-center py-6 text-center">
-                            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4"><i data-lucide="check" class="w-8 h-8"></i></div>
-                            <h4 class="text-xl font-bold text-brand-dark mb-2" data-i18n="modal_success_title">¡Gracias por su solicitud!</h4>
-                            <p class="text-gray-500 text-sm" data-i18n="modal_success_desc_short">Nuestro gerente se pondrá en contacto con usted en breve.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="commercial-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeCommercialModal()"></div>
-        <div class="bg-white rounded-[32px] w-full max-w-5xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4 flex flex-col">
-            <button onclick="closeCommercialModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <div class="p-6 md:p-10 md:pb-0">
-                <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight pr-8" data-i18n="modal_comm_title">Reforma de locales comerciales</h3>
-                <p class="text-gray-600 leading-relaxed max-w-3xl" data-i18n="modal_comm_desc">¿Abre un restaurante, salón de belleza u oficina? Conocemos todos los matices técnicos y legales de las reformas comerciales en Valencia para que pase las inspecciones del Ayuntamiento a la primera.</p>
-            </div>
-            <div class="flex flex-col md:flex-row p-6 md:p-10 pt-6 gap-10">
-                <div class="w-full md:w-1/2">
-                    <h4 class="text-xl font-bold mb-6 text-brand-dark" data-i18n="modal_comm_process_title">A qué prestamos atención:</h4>
-                    <div class="space-y-0">
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="file-check" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comm_step_1">Licencias (Proyecto de Actividad)</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comm_step_1_desc">Desarrollo del proyecto, aprobación del Ayuntamiento, cumplimiento de la normativa de accesibilidad (rampas, baños adaptados).</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="zap" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comm_step_2">Potencia eléctrica (Boletín)</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comm_step_2_desc">Cálculo de cargas para equipos profesionales, red trifásica y preparación de la nueva instalación eléctrica.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="wind" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comm_step_3">Ventilación y extracción</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comm_step_3_desc">Diseño de salidas de humos para cocinas y sistemas de renovación de aire según normativas RITE.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="volume-x" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_comm_step_4">Insonorización (Estudio acústico)</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comm_step_4_desc">Proyectos acústicos obligatorios para hostelería. Instalación de aislamientos para evitar molestias y multas.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="flame" class="w-4 h-4"></i></div><div class="w-0.5 h-4 bg-transparent my-1"></div></div><div class="pb-2"><h5 class="font-bold text-brand-dark" data-i18n="modal_comm_step_5">Seguridad contra incendios</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_comm_step_5_desc">Uso de materiales ignífugos, diseño de rutas de evacuación y sistemas de extinción según el CTE.</p></div></div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2">
-                    <div class="bg-brand-light p-8 rounded-[24px] h-full flex flex-col justify-center border border-gray-200 shadow-sm">
-                        <div id="commercial-form-container">
-                            <h4 class="text-2xl font-bold text-brand-dark mb-2" data-i18n="modal_comp_form_title">Obtener presupuesto</h4>
-                            <p class="text-sm text-gray-600 mb-6" data-i18n="modal_comp_form_desc">Deje su solicitud y calcularemos el coste estimado de su reforma de forma gratuita.</p>
-                            <form id="commercial-form" class="space-y-4">
-                                <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <input type="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-md mt-2" data-i18n="btn_send">Enviar</button>
-                            </form>
-                        </div>
-                        <div id="commercial-success" class="hidden flex-col items-center justify-center py-6 text-center">
-                            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4"><i data-lucide="check" class="w-8 h-8"></i></div>
-                            <h4 class="text-xl font-bold text-brand-dark mb-2" data-i18n="modal_success_title">¡Gracias por su solicitud!</h4>
-                            <p class="text-gray-500 text-sm" data-i18n="modal_success_desc_short">Nuestro gerente se pondrá en contacto con usted en breve.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="licenses-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" onclick="closeLicensesModal()"></div>
-        <div class="bg-white rounded-[32px] w-full max-w-5xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4 flex flex-col">
-            <button onclick="closeLicensesModal()" class="absolute top-6 right-6 z-20 text-brand-dark hover:text-brand-accent transition bg-white/80 rounded-full p-1.5 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <div class="p-6 md:p-10 md:pb-0">
-                <h3 class="text-3xl font-bold mb-4 text-brand-dark leading-tight pr-8" data-i18n="modal_lic_title">Licencias y proyectos</h3>
-                <p class="text-gray-600 leading-relaxed max-w-3xl" data-i18n="modal_lic_desc">La construcción y las reformas en España están estrictamente reguladas. Nos encargamos de toda la burocracia: desde el proyecto arquitectónico hasta los permisos finales en el Ayuntamiento. Ahorre tiempo y evite multas.</p>
-            </div>
-            <div class="flex flex-col md:flex-row p-6 md:p-10 pt-6 gap-10">
-                <div class="w-full md:w-1/2">
-                    <h4 class="text-xl font-bold mb-6 text-brand-dark" data-i18n="modal_lic_process_title">En qué ayudamos:</h4>
-                    <div class="space-y-0">
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_lic_step_1">Declaración Responsable / Obra Menor</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_lic_step_1_desc">Trámites para obras menores que no afectan a la estructura. Presentamos la declaración para empezar rápido.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="building" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_lic_step_2">Licencia de Obra Mayor</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_lic_step_2_desc">Reformas integrales, cambios de distribución o fachada. Nuestro arquitecto desarrolla el Proyecto Técnico completo.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="arrow-right-left" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_lic_step_3">Cambio de Uso</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_lic_step_3_desc">Conversión de local comercial a vivienda. Comprobamos la viabilidad y preparamos la documentación.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="stamp" class="w-4 h-4"></i></div><div class="w-0.5 h-full bg-gray-200 my-1"></div></div><div class="pb-6"><h5 class="font-bold text-brand-dark" data-i18n="modal_lic_step_4">Legalización</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_lic_step_4_desc">Legalización de ampliaciones o reformas anteriores para una venta o alquiler sin problemas.</p></div></div>
-                        <div class="flex gap-4"><div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-brand-accent text-white flex items-center justify-center font-bold text-sm z-10 shrink-0"><i data-lucide="award" class="w-4 h-4"></i></div><div class="w-0.5 h-4 bg-transparent my-1"></div></div><div class="pb-2"><h5 class="font-bold text-brand-dark" data-i18n="modal_lic_step_5">Certificados (Cédula / CEE)</h5><p class="text-sm text-gray-500 mt-1" data-i18n="modal_lic_step_5_desc">Obtención de la Cédula de Habitabilidad y el Certificado de Eficiencia Energética, necesarios para dar de alta suministros.</p></div></div>
-                    </div>
-                </div>
-                <div class="w-full md:w-1/2">
-                    <div class="bg-brand-light p-8 rounded-[24px] h-full flex flex-col justify-center border border-gray-200 shadow-sm">
-                        <div id="licenses-form-container">
-                            <h4 class="text-2xl font-bold text-brand-dark mb-2" data-i18n="modal_lic_form_title">Obtener consulta</h4>
-                            <p class="text-sm text-gray-600 mb-6" data-i18n="modal_lic_form_desc">Deje su solicitud y nuestro arquitecto se pondrá en contacto para evaluar su caso de forma gratuita.</p>
-                            <form id="licenses-form" class="space-y-4">
-                                <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <input type="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition bg-white">
-                                <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-md mt-2" data-i18n="btn_send">Enviar</button>
-                            </form>
-                        </div>
-                        <div id="licenses-success" class="hidden flex-col items-center justify-center py-6 text-center">
-                            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4"><i data-lucide="check" class="w-8 h-8"></i></div>
-                            <h4 class="text-xl font-bold text-brand-dark mb-2" data-i18n="modal_success_title">¡Gracias por su solicitud!</h4>
-                            <p class="text-gray-500 text-sm" data-i18n="modal_success_desc_short">Nuestro gerente se pondrá en contacto con usted en breve.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНОЕ ОКНО ПОРТФОЛИО -->
-    <div id="portfolio-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closePortfolioModal()"></div>
-        <div class="bg-white rounded-[32px] w-full max-w-6xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4 flex flex-col no-scrollbar">
-            <button onclick="closePortfolioModal()" class="absolute top-6 right-6 z-50 text-white hover:text-brand-accent transition bg-brand-dark/50 rounded-full p-2 backdrop-blur-md shadow-sm"><i data-lucide="x" class="w-6 h-6"></i></button>
-            
-            <div id="portfolio-dynamic-content" class="w-full"></div>
-            
-            <div class="px-8 md:px-12 pb-12 pt-4 bg-white border-t border-gray-100">
-                <div class="bg-brand-dark p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
-                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-brand-accent/20 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="w-full md:w-1/2 relative z-10">
-                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight" data-i18n="portf_mod_cta_title">¡Quiero el mismo resultado!</h3>
-                        <p class="text-gray-300" data-i18n="portf_mod_cta_desc">Deje sus datos y nos pondremos en contacto para comentar su proyecto. La primera consulta y visita de medición son gratuitas.</p>
-                    </div>
-                    <div class="w-full md:w-1/2 relative z-10">
-                        <form id="portfolio-cta-form" onsubmit="submitPortfolioCTA(event)" class="flex flex-col gap-4">
-                            <input type="text" required placeholder="Su nombre" data-i18n-placeholder="modal_name_ph" class="w-full border-none rounded-xl px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-brand-accent transition bg-white text-brand-dark">
-                            <input type="tel" required placeholder="+34" class="w-full border-none rounded-xl px-5 py-4 text-sm outline-none focus:ring-2 focus:ring-brand-accent transition bg-white text-brand-dark">
-                            <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition shadow-lg text-lg" data-i18n="portf_mod_btn_send">Contactar</button>
-                        </form>
-                        <div id="portfolio-cta-success" class="hidden flex-col items-center justify-center py-6 text-center text-white bg-white/10 rounded-xl border border-white/20 backdrop-blur-sm mt-4">
-                            <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center mb-3"><i data-lucide="check" class="w-6 h-6"></i></div>
-                            <h4 class="text-lg font-bold mb-1" data-i18n="modal_success_title">¡Gracias por su solicitud!</h4>
-                            <p class="text-gray-200 text-sm" data-i18n="modal_success_desc_short">Nuestro gerente se pondrá en contacto con usted en breve.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛКА СТАТЬИ БЛОГА -->
-    <div id="blog-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm" onclick="closeBlogModal()"></div>
-        <div class="bg-white w-full max-w-4xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4 flex flex-col no-scrollbar rounded-[32px]">
-            <button type="button" onclick="closeBlogModal()" class="absolute top-6 right-6 z-50 text-white hover:text-brand-accent transition bg-brand-dark/50 rounded-full p-2 backdrop-blur-md shadow-sm" aria-label="Cerrar">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
-            <div id="blog-dynamic-content" class="w-full"></div>
-        </div>
-    </div>
-
-    <!-- ЛАЙТБОКС -->
-    <div id="lightbox-modal" class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 bg-black/95" onclick="closeLightbox()">
-        <button class="absolute top-6 right-6 text-white hover:text-brand-accent transition z-50"><i data-lucide="x" class="w-8 h-8"></i></button>
-        <img id="lightbox-img" src="" alt="Gallery" class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg shadow-2xl transition-transform transform scale-95" onclick="event.stopPropagation()">
-    </div>
-
-    <script>
-        window.NIVELLUX_FORCE_LANG = 'es';
-    </script>
-    <script>window.NIVELLUX_LEADS_API_URL = 'https://nivellux-production.up.railway.app/api/leads';</script>
-    <script src="/script.js?v=2.1" defer></script>
+</div>
+    <script src="/script.js?v=3" defer></script>
 </body>
 </html>

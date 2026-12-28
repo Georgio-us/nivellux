@@ -4,12 +4,12 @@ from site_footer import footer, CALCULATOR, FOOTER_STYLE
 from html import escape
 from pathlib import Path
 import re
-import subprocess
 import json
 from urllib.parse import urlsplit
 
 from english_content import DETAIL_TEXT
 from site_languages import LANGUAGES, SITE, HEADER_STYLE, header_phone, alternates, language_picker
+LEADS_API = 'https://nivellux-production.up.railway.app/api/leads'
 SERVICES = {
     'complex': 'turnkey-renovation',
     'consultation': 'individual-works',
@@ -68,20 +68,7 @@ def detail_url(lang, kind, key):
 
 
 def load_content(root):
-    # Evaluate only the two inert data declarations shared with the legacy UI.
-    read_data = r"""
-        const fs = require('node:fs');
-        const vm = require('node:vm');
-        const src = fs.readFileSync(process.argv[1], 'utf8');
-        function data(name) {
-            const start = src.indexOf('const ' + name + ' = ');
-            const body = src.slice(start, src.indexOf('\n        };', start) + '\n        };'.length);
-            return vm.runInNewContext(body + '\n' + name, {}, {timeout: 1000});
-        }
-        console.log(JSON.stringify([data('portfolioProjectsData'), data('translations')]));
-    """
-    return json.loads(subprocess.check_output(
-        ['node', '-e', read_data, str(root / 'script.js')], text=True))
+    return json.loads((root / 'scripts/details.json').read_text())
 
 
 def page_shell(lang, kind, key, title, description, body, photo=None):
@@ -92,6 +79,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
     name = escape(title)
     paths = {code: detail_url(code, kind, key) for code in LANGUAGES}
     image = f'<meta property="og:image" content="{escape(SITE + photo if photo.startswith("/") else photo)}">' if photo else ''
+    extra = '<link rel="stylesheet" href="/turnkey.css"><script defer src="/script.js?v=3"></script>' if lang == 'es' and key == 'complex' else ''
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -111,7 +99,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
 <link rel="stylesheet" href="/site-warm.css?v=2">
 <link rel="stylesheet" href="/site-details.css?v=2">
 {HEADER_STYLE}
-{FOOTER_STYLE}
+{FOOTER_STYLE}{extra}
 <script src="/site-details.js?v=2" defer></script>
 </head>
 <body class="nl-detail-page">
@@ -150,6 +138,11 @@ def service_page(lang, key, t):
                  for i in range(1, count + 1)]
     media = f'<img class="nl-detail-cover" src="{photo}" alt="" fetchpriority="high">' if photo else ''
     items = ''.join(f'<li><h3>{escape(name)}</h3><p>{escape(desc)}</p></li>' for name, desc in steps)
+    if key == 'complex' and lang == 'es':
+        template = Path(__file__).with_name('turnkey_es.html').read_text()
+        body = template.format(items=items, calculator=CALCULATOR, photo=photo, api=LEADS_API)
+        return page_shell(lang, 'services', key, 'Reformas integrales en Valencia',
+                          'Reformas llave en mano de pisos y casas en Valencia. Visita y medición gratuitas, presupuesto por partidas en 24 horas y proyectos realizados.', body, photo)
     body = f"""<article>
 <div class="nl-detail-intro"><div><h1>{escape(title)}</h1><p>{escape(intro)}</p>{quote_link(lang)}</div>{media}</div>
 <section class="nl-detail-section"><h2>{LABELS[lang]['scope']}</h2><ol class="nl-detail-steps">{items}</ol></section>

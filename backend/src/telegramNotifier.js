@@ -9,10 +9,15 @@ const SOURCE_LABELS = {
 const LANGUAGE_LABELS = {
   ru: 'Русский',
   uk: 'Украинский',
+  en: 'Английский',
   es: 'Испанский'
 };
 
+const areas = new Map([['50','до 50 м²'], ['100','50–100 м²'], ['150','100–150 м²'], ['200','150–200 м²'], ['200+','более 200 м²']]);
+
 const FIELD_LABELS = {
+  name: 'Имя',
+  phone: 'Телефон',
   object_type: 'Тип объекта',
   object_area: 'Площадь',
   works: 'Виды работ',
@@ -83,7 +88,8 @@ function buildTelegramLeadMessage({ leadId, source, pageUrl, language, submitted
   for (const [key, value] of Object.entries(fields)) {
     const label = getFieldLabel(key);
     const icon = label === 'Телефон' ? '📞' : label === 'Имя' ? '👤' : '▪️';
-    lines.push(`${icon} ${label}: ${formatFieldValue(value)}`);
+    const display = key === 'object_area' ? areas.get(String(value)) : null;
+    lines.push(`${icon} ${label}: ${display || formatFieldValue(value)}`);
   }
 
   const text = lines.join('\n');

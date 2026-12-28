@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { nativeEstimate, receipt } from './nativeEstimate.js';
 import express from 'express';
 import cors from 'cors';
 import pg from 'pg';
@@ -84,7 +85,15 @@ app.get('/health', async (_req, res) => {
   }
 });
 
-app.post('/api/leads', async (req, res) => {
+app.post('/api/leads', saveLead);
+app.post('/api/leads/form/:lang', express.urlencoded({ extended: false, limit: '8kb', parameterLimit: 20 }), (req, res) => {
+  const data = nativeEstimate(req.params.lang, req.body);
+  if (!data) return receipt(res, req.params.lang, 400);
+  req.body = data;
+  return saveLead(req, res);
+});
+
+async function saveLead(req, res) {
   const error = validateLead(req.body);
   if (error) {
     return res.status(400).json({ ok: false, error });
@@ -117,12 +126,14 @@ app.post('/api/leads', async (req, res) => {
       fields
     });
 
+    if (req.params.lang) return receipt(res, language, 200);
     return res.json({ ok: true, id: lead.id });
   } catch (err) {
     console.error('[Lead API] Failed to process lead', err);
+    if (req.params.lang) return receipt(res, language, 500);
     return res.status(500).json({ ok: false, error: 'Failed to process lead' });
   }
-});
+}
 
 await ensureSchema();
 

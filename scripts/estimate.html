@@ -1,0 +1,56 @@
+<div id="estimate-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm" data-close-estimate></div>
+        <div class="bg-white rounded-[32px] p-6 md:p-10 w-full max-w-2xl relative z-10 max-h-[95vh] overflow-y-auto shadow-2xl mx-4">
+            <button data-close-estimate class="absolute top-6 right-6 text-gray-400 hover:text-brand-accent transition"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+            {picker}
+            <div id="estimate-form-container">
+                <h3 class="text-3xl font-bold mb-2 text-brand-dark">{modal_title}</h3>
+                <p class="text-gray-500 mb-8 text-sm" data-i18n="modal_desc">{modal_desc}</p>
+                <form id="estimate-form" action="{api}/form/{lang}" method="post" class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">{modal_type}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="apartment" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium">{modal_type_1}</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="house" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">{modal_type_2}</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl p-3 flex items-center gap-3 hover:border-brand-accent transition"><input type="radio" name="object_type" value="commercial" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">{modal_type_3}</span></label>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">{modal_area}</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="50" class="accent-brand-accent w-4 h-4" checked><span class="text-sm font-medium">{upto}</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="100" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">50 - 100</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="150" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">100 - 150</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="200" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">150 - 200</span></label>
+                            <label class="cursor-pointer border border-gray-200 rounded-xl px-4 py-2 hover:border-brand-accent transition flex items-center gap-2"><input type="radio" name="object_area" value="200+" class="accent-brand-accent w-4 h-4"><span class="text-sm font-medium">200+</span></label>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm">{modal_works}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="demolition" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">{modal_work_1}</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="electro" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">{modal_work_2}</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plumbing" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">{modal_work_3}</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="plastering" class="accent-brand-accent w-5 h-5 rounded"><span class="text-sm text-gray-700">{modal_work_4}</span></label>
+                            <label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="cosmetic" class="accent-brand-accent w-5 h-5 rounded"><span>{cosmetic}</span></label>
+                            <label class="cursor-pointer flex items-center gap-3 sm:col-span-2 mt-2 bg-brand-light p-3 rounded-xl border border-transparent hover:border-brand-accent transition"><input type="checkbox" name="works" value="turnkey" class="accent-brand-accent w-5 h-5 rounded" id="turnkey-checkbox"><span class="text-sm font-bold text-brand-dark">{modal_work_5}</span></label>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-brand-dark mb-3 text-sm" data-i18n="modal_contacts">{modal_contacts}</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="v4-contact-field">{modal_name_ph}<input type="text" name="name" maxlength="100" autocomplete="name" required placeholder="{modal_name_ph}" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition"></label>
+                            <label class="v4-contact-field">{phone_label}<input type="tel" name="phone" minlength="7" maxlength="30" autocomplete="tel" required placeholder="+34" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-brand-accent transition"></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition flex items-center justify-center gap-2 mt-4">{modal_btn}</button>
+                </form>
+            </div>
+            <div id="estimate-success" class="hidden flex-col items-center justify-center py-10 text-center">
+                <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
+                <h3 class="text-2xl font-bold text-brand-dark mb-2">{modal_success_title}</h3>
+                <p class="text-gray-500 text-sm max-w-sm">{modal_success_desc}</p>
+                <button data-close-estimate class="mt-8 bg-brand-light text-brand-dark px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition">{btn_close}</button>
+            </div>
+        </div>
+    </div>

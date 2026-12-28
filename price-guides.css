@@ -1,0 +1,14 @@
+.prices-main .nl-detail-intro:has(.price-table) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.prices-main h1 { font-size: clamp(32px, 4vw, 58px); letter-spacing: -.02em; text-wrap: balance; }
+.prices-main p { max-width: 70ch; font-size: 18px; color: var(--nl-muted); }
+.prices-main .nl-detail-section a:not(.nl-detail-cta) { color: var(--nl-accent, #e9772b); text-decoration: underline; text-underline-offset: 4px; }
+.prices-main .nl-detail-steps b { font-size: 25px; }
+.price-table { background: var(--nl-panel); border: 1px solid var(--nl-line); border-radius: 14px; padding: clamp(12px, 2vw, 28px); }
+.price-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: right; }
+.price-table caption { color: var(--nl-accent, #e9772b); text-align: left; font-weight: 750; margin-bottom: 12px; }
+.price-table :is(td, th) { padding: 14px 0; border-bottom: 1px solid var(--nl-line); text-align: right; }
+.price-table th:first-child { text-align: left; }
+.prices-main .price-table p { font-size: 16px; margin: 16px 0 0; }
+@media (max-width: 850px) {
+  .prices-main .nl-detail-intro:has(.price-table) { grid-template-columns: 1fr; }
+}

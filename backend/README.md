@@ -35,9 +35,4 @@ npm run dev
    - Группа: добавь бота в группу, отправь сообщение в группу, затем посмотри `message.chat.id` (обычно отрицательный, например `-100...`).
 
 ## Подключение фронта
-В любой HTML перед `script.js` добавь:
-```html
-<script>
-  window.NIVELLUX_LEADS_API_URL = 'https://<your-railway-domain>/api/leads';
-</script>
-```
+Адрес API задаётся в scripts/build_detail_pages.py через LEADS_API. После изменения пересобрать сайт. При включённом JS форма использует JSON POST /api/leads. Без JS браузер отправляет POST /api/leads/form/:lang с обычной кодировкой формы, сервер возвращает HTML без персональных данных.

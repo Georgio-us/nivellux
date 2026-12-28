@@ -1,6 +1,7 @@
 from build_english_secondary import build_secondary
-from build_detail_pages import build_details, detail_url
+from build_detail_pages import build_details, detail_url, load_content, LEADS_API
 from english_content import UI
+from price_guides import FAQ_LINK, build_prices
 from site_copy import copy, quick_copy, detail_copy, home_paths
 from site_footer import footer, CALCULATOR, FOOTER_STYLE
 from site_languages import EN_CALL, EN_PHONE, LANGUAGES, SITE, HEADER_STYLE, header_phone, alternates, language_links, language_picker
@@ -117,7 +118,7 @@ def body(lang,d):
 <section id="process" class="v4-process" aria-labelledby="process-title"><div class="v4-wrap"><div class="v4-section-head"><div><h2 id="process-title">{e(d['process'])}</h2><p>{e(x['process_label'])}. {e(d['process_intro'])}</p></div></div><ol class="v4-process-list">{steps}</ol></div></section>
 <div class="v4-planning-band"><div class="v4-wrap v4-planning">
 <section class="v4-scope" aria-labelledby="scope-title"><div class="v4-wrap"><div class="v4-scope-head"><div><h2 id="scope-title">{e(x['estimate_title'])}</h2><p>{e(x['estimate_intro'])}</p></div><button class="nl-open-estimate" type="button">{CALCULATOR}{e(x['estimate_action'])}</button></div><ol class="v4-scope-list">{estimate_items}</ol></div></section>
-<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">{e(d['faq'])}</h2><p class="v4-faq-intro">{e(x['faq_intro'])}</p></div><div class="v4-faq-list">{faqs}</div></div></section>
+<section id="faq" class="v4-faq" aria-labelledby="faq-title"><div class="v4-wrap v4-faq-grid"><div><h2 id="faq-title">{e(d['faq'])}</h2><p class="v4-faq-intro">{e(x['faq_intro'])}</p>{FAQ_LINK if lang == 'es' else ''}</div><div class="v4-faq-list">{faqs}</div></div></section>
 </div></div>
 <section id="blog" class="v4-blog" aria-labelledby="blog-title"><div class="v4-wrap v4-blog-grid"><div><h2 id="blog-title">{e(d['journal'])}</h2><a href="/{lang}/blog/" class="v4-text-link">{e(d['all_articles'])}</a></div><div class="v4-article-list">{articles}</div></div></section>
 <section id="contact" class="v4-contact" aria-labelledby="contact-title"><div class="v4-wrap v4-contact-inner"><div class="v4-contact-lead"><span class="v4-contact-eyebrow">{e(x['contact_eyebrow'])}</span><h2 id="contact-title">{e(x['contact_title'])}</h2><p>{e(x['contact_intro'])}</p><button class="v4-contact-quote nl-open-estimate" type="button">{CALCULATOR}{e(x['contact_quote'])}</button></div><div class="v4-contact-direct"><div class="v4-contact-photo"><img src="/assets/case_house/Title.jpeg" width="1200" height="1600" alt="" loading="lazy" decoding="async"></div><a href="tel:+34664791777"><small>{e(x['contact_call'])}</small><strong>+34 664 791 777</strong></a><a href="tel:{EN_PHONE.replace(' ', '')}"><small>{EN_CALL[lang]}</small><strong>{EN_PHONE}</strong></a><a href="https://wa.me/34664791777" rel="noopener noreferrer" target="_blank"><small>WhatsApp</small><strong>+34 664 791 777</strong></a><a href="mailto:nivellux.slu@gmail.com"><small>{e(x['contact_email'])}</small><strong>nivellux.slu@gmail.com</strong></a></div></div></section>
@@ -138,18 +139,25 @@ def english_home_template(source):
     head = re.sub(r'^\s*<!--.*?-->\n', '\n', head, flags=re.M)
     head = re.sub(r', +// [^\n]+', ',', head)
 
-    estimate = source[source.index('    <div id="estimate-modal"'):source.index('    <div id="design-modal"')]
-    fields = r'(<(?P<tag>h3|p|span|h4|button)\b[^>]*data-i18n="(?P<key>[^"]+)"[^>]*>).*?(</(?P=tag)>)'
-    estimate = re.sub(fields, lambda m: m[1] + e(UI[m['key']]) + m[4], estimate, flags=re.S)
-    estimate = estimate.replace('>До 50<', '>Up to 50<').replace('placeholder="Имя"', 'placeholder="Full name"')
-    config = re.search(r'<script>window.NIVELLUX_LEADS_API_URL.*?</script>', source)[0]
-    tail = estimate + f"""    <script>window.NIVELLUX_EN_TRANSLATIONS = {json.dumps(UI, ensure_ascii=False)};</script>
-    {config}
-    <script src="/script.js?v=2.1" defer></script>
+    return head
+
+
+translations = load_content(root)[1]
+translations['en'] = UI
+template = (root / 'scripts/estimate.html').read_text()
+
+
+def quote_dialog(lang):
+    picker = '<div id="estimate-picker" hidden>' + estimate_picker(lang) + '</div>'
+    strings = {key: e(value) for key, value in translations[lang].items() if isinstance(value, str)}
+    form = template.format(**strings, api=LEADS_API, lang=lang, picker=picker,
+                           phone_label={'en': 'Phone number', 'es':'Teléfono', 'ru':'Телефон', 'uk':'Телефон'}[lang],
+                           cosmetic=e(COSMETIC[lang][0]), upto=quick_copy[lang]['areas'][0])
+    return f"""<div id="estimate">{form}</div>
+    <script src="/script.js?v=3" defer></script>
 </body>
 </html>
 """
-    return head, tail
 
 
 for lang, data in copy.items():
@@ -158,20 +166,10 @@ for lang, data in copy.items():
         paths.append(root / 'index.html')
     for path in paths:
         if lang == 'en':
-            head, tail = english_home_template((root / 'ru/index.html').read_text())
+            head = english_home_template((root / 'ru/index.html').read_text())
         else:
-            head, rest = path.read_text().split('<body', 1)
-            tail = rest[rest.index('    <div id="privacy-modal"'):]
-        tail = re.sub(r'<div id="estimate-picker" hidden><!-- estimate-picker -->.*?<!-- /estimate-picker -->\n\s*</div>\n\s*', '', tail, flags=re.S)
-        # English inherits the Russian form. Rebuild this option in the current locale.
-        tail = re.sub(r'^.*<input type="checkbox" name="works" value="cosmetic".*?\n', '', tail, flags=re.M)
-        cosmetic = f'<label class="cursor-pointer flex items-center gap-3"><input type="checkbox" name="works" value="cosmetic" class="accent-brand-accent w-5 h-5 rounded"><span>{e(COSMETIC[lang][0])}</span></label>'
-        tail = re.sub(r'^( +)(<label [^>]+><input type="checkbox" name="works" value="turnkey")', lambda m: m[1]+cosmetic+'\n'+m[0], tail, count=1, flags=re.M)
-        marker = '<div id="estimate-form-container">'
-        picker = '<div id="estimate-picker" hidden><!-- estimate-picker -->' + estimate_picker(lang) + '<!-- /estimate-picker -->\n            </div>'
-        tail = tail.replace(marker, picker + '\n            ' + marker, 1)
-        tail = re.sub(r'^.*(?:photo-1581094288338-2314dddb7ece|photo-1618221195710-dd6b41faaea6|photo-1558002038-1055907df827).*\n', '', tail, flags=re.M)
-        tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=2.1', tail)
+            head = path.read_text().split('<body', 1)[0]
+        tail = quote_dialog(lang)
         head = head.replace(f'    {FOOTER_STYLE}\n', '')
         head = re.sub(r'^    <link rel="alternate"[^\n]*\n', '', head, flags=re.M)
         head = re.sub(r'(^    <link rel="canonical"[^\n]*\n)', lambda m: m[1] + '    ' + alternates(home_paths).replace('\n', '\n    ') + '\n', head, flags=re.M)
@@ -182,7 +180,11 @@ for lang, data in copy.items():
         head = head.replace('<link rel="stylesheet" href="/styles.css?v=3">', style_tags + '\n    ' + HEADER_STYLE + '\n    ' + FOOTER_STYLE)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(head + '<body class="v4-body">\n' + body(lang, data) + tail)
+        content = re.sub(r'<button([^>]*(?:nl-open-estimate|v4-open-calculator)[^>]*)>(.*?)</button>',
+                         lambda m: '<a href="#estimate"' + m[1].replace(' type="button"', '') + '>' + m[2] + '</a>',
+                         body(lang, data))
+        path.write_text(head + '<body class="v4-body">\n' + content + tail)
 
 build_details(root)
 build_secondary(root)
+build_prices(root)

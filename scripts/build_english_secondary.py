@@ -33,7 +33,7 @@ def shell(source, paths, title, description, main):
     page_title = escape(title + ' | NIVELLUX')
     description = escape(description, quote=True)
     metadata_start = head.index('  <title>')
-    metadata_end = head.index('  <script src="https://cdn.tailwindcss.com">')
+    metadata_end = head.index('  <link rel="stylesheet" href="/site-base.css">')
     head = head[:metadata_start] + f"""  <title>{page_title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{SITE}{paths['en']}">
