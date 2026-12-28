@@ -456,7 +456,7 @@ if (typeof lucide !== 'undefined') {
             const values = {};
 
             fields.forEach((field, idx) => {
-                if (field.disabled) return;
+                if (field.disabled || field.hasAttribute('data-nl-match')) return;
                 const type = (field.type || '').toLowerCase();
                 if (type === 'submit' || type === 'button' || type === 'hidden') return;
 
@@ -538,9 +538,17 @@ if (typeof lucide !== 'undefined') {
             button.disabled = true;
             button.textContent = ui.sending;
             try {
+                let prepare;
+                try { prepare = window.nlPrepareMatch?.(form); } catch { /* Optional measurement. */ }
                 const id = await sendLeadToBackend(form, source);
+                let hash;
+                if (prepare && id) {
+                    try { hash = await prepare(); } catch { /* Preserve ordinary conversion tracking. */ }
+                }
                 try {
-                    window.nlMeasure?.('generate_lead', { lead_form: source, transaction_id: String(id) });
+                    const event = { lead_form: source, transaction_id: String(id) };
+                    if (hash) event.nl_ec = { sha256_phone_number: hash };
+                    window.nlMeasure?.('generate_lead', event);
                 } catch (error) {
                     console.warn('Measurement unavailable', error);
                 }
@@ -564,6 +572,7 @@ if (typeof lucide !== 'undefined') {
             label.append(input);
         });
 
+        try { window.nlEnableMatching?.(); } catch { /* The form works without advertising. */ }
         const estimateForm = document.getElementById('estimate-form');
         const estimateOptions = document.createElement('details');
         const estimateSummary = document.createElement('summary');

@@ -71,10 +71,68 @@
   window.nlLeadUrl = leadUrl;
   function measure(event, data = {}) {
     if (choice?.ads === true || choice?.analytics === true) {
-      layer.push({ event, ...data, site_language: locale });
+      if (event === 'generate_lead' && !data.nl_ec) data = { ...data, nl_ec: null };
+      try {
+        layer.push({ event, ...data, site_language: locale });
+      } finally {
+        if (data.nl_ec) layer.push({ nl_ec: null });
+      }
     }
   }
   window.nlMeasure = measure;
+  // Only the matching form script registers support for the optional checkbox.
+  let enhancedEnabled = false;
+  const optInText = {
+    es: 'Opcional. Acepto que NIVELLUX comparta con Google Ads el hash de mi teléfono para medir qué anuncios generan solicitudes.',
+    en: 'Optional. I allow NIVELLUX to share a hash of my phone number with Google Ads to measure which ads generate enquiries.',
+    ru: 'Необязательно. Разрешаю NIVELLUX передать Google Ads хеш моего телефона, чтобы определить, какие объявления приводят к заявкам.',
+    uk: 'Необов’язково. Дозволяю NIVELLUX передати Google Ads хеш мого телефону, щоб визначити, які оголошення приводять до заявок.'
+  };
+  function advertisingAllowed() {
+    try {
+      const current = JSON.parse(localStorage.getItem(preference));
+      return choice?.ads === true && current?.ads === true && current.expires > Date.now();
+    } catch { return false; }
+  }
+  function offerMatching() {
+    if (!enhancedEnabled || !advertisingAllowed() || !window.crypto?.subtle) return;
+    for (const phone of document.querySelectorAll('form input[type="tel"]')) {
+      const form = phone.form;
+      const submit = form?.querySelector('button[type="submit"]');
+      if (!submit || form.querySelector('[data-nl-match]')) continue;
+      const label = document.createElement('label');
+      label.style.cssText = 'display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;text-align:left';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.autocomplete = 'off';
+      box.dataset.nlMatch = 'v1';
+      box.style.cssText = 'appearance:auto;flex:none;width:17px;height:17px;margin:1px 0;padding:0';
+      label.append(box, optInText[locale] || optInText.en);
+      submit.before(label);
+      phone.addEventListener('input', () => { box.checked = false; });
+      window.addEventListener('pageshow', () => { box.checked = false; });
+    }
+  }
+  window.nlEnableMatching = () => {
+    enhancedEnabled = true;
+    offerMatching();
+  };
+  window.nlPrepareMatch = form => {
+    if (!enhancedEnabled || !advertisingAllowed()) return;
+    const box = form.querySelector('[data-nl-match]');
+    if (!box?.checked) return;
+    const phone = form.querySelector('input[type="tel"]');
+    const original = phone.value;
+    let number = original.replace(/[\s().-]/g, '').replace(/^00/, '+');
+    if (/^[6789]\d{8}$/.test(number)) number = '+34' + number;
+    if (!/^\+[1-9]\d{10,14}$/.test(number)) return;
+    return async () => {
+      const bytes = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(number));
+      if (!box.checked || original !== phone.value || !advertisingAllowed()) return;
+      box.checked = false;
+      return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, '0')).join('');
+    };
+  };
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href]');
     if (!link) return;
@@ -122,6 +180,7 @@
     } else if (!loaded || previous.analytics !== a || previous.ads !== b) {
       apply();
       leadUrl();
+      offerMatching();
     }
   }
   accept.onclick = () => store(true,true);

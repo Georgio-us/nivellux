@@ -145,7 +145,7 @@ def english_home_template(source):
     config = re.search(r'<script>window.NIVELLUX_LEADS_API_URL.*?</script>', source)[0]
     tail = estimate + f"""    <script>window.NIVELLUX_EN_TRANSLATIONS = {json.dumps(UI, ensure_ascii=False)};</script>
     {config}
-    <script src="/script.js?v=2.0" defer></script>
+    <script src="/script.js?v=2.1" defer></script>
 </body>
 </html>
 """
@@ -171,7 +171,7 @@ for lang, data in copy.items():
         picker = '<div id="estimate-picker" hidden><!-- estimate-picker -->' + estimate_picker(lang) + '<!-- /estimate-picker -->\n            </div>'
         tail = tail.replace(marker, picker + '\n            ' + marker, 1)
         tail = re.sub(r'^.*(?:photo-1581094288338-2314dddb7ece|photo-1618221195710-dd6b41faaea6|photo-1558002038-1055907df827).*\n', '', tail, flags=re.M)
-        tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=2.0', tail)
+        tail = re.sub(r'/script\.js\?v=[0-9.]+', '/script.js?v=2.1', tail)
         head = head.replace(f'    {FOOTER_STYLE}\n', '')
         head = re.sub(r'^    <link rel="alternate"[^\n]*\n', '', head, flags=re.M)
         head = re.sub(r'(^    <link rel="canonical"[^\n]*\n)', lambda m: m[1] + '    ' + alternates(home_paths).replace('\n', '\n    ') + '\n', head, flags=re.M)
