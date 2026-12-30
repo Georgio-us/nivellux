@@ -1,3 +1,4 @@
+import { migration, insertLead, measurementFor, deliverPending } from './leadDelivery.js';
 import 'dotenv/config';
 import { nativeEstimate, receipt } from './nativeEstimate.js';
 import express from 'express';
@@ -79,7 +80,7 @@ app.use(
 app.get('/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
-    res.json({ ok: true });
+    res.json({ ok: true, leadDelivery: 2 });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
@@ -106,36 +107,40 @@ async function saveLead(req, res) {
   const fields = req.body.fields;
 
   try {
-    const insert = await pool.query(
-      `
-      INSERT INTO leads (source, page_url, language, submitted_at, fields)
-      VALUES ($1, $2, $3, $4, $5)
-      RETURNING id, created_at
-      `,
-      [source, pageUrl, language, submittedAt, fields]
-    );
-
-    const lead = insert.rows[0];
-    await telegramNotifier.sendLead({
-      leadId: lead.id,
-      source,
-      pageUrl,
-      language,
-      submittedAt,
-      createdAt: new Date(lead.created_at),
-      fields
-    });
-
+    const submissionId = typeof req.body.submissionId === 'string' &&
+      /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(req.body.submissionId)
+      ? req.body.submissionId : null;
+    const measurement = measurementFor(req.body, Boolean(req.params.lang));
+    const id = await insertLead(pool, {source, pageUrl, language, submittedAt, fields, measurement, submissionId});
+    void flushNotifications();
     if (req.params.lang) return receipt(res, language, 200);
-    return res.json({ ok: true, id: lead.id });
+    return res.json({ ok: true, id });
   } catch (err) {
-    console.error('[Lead API] Failed to process lead', err);
+    console.error('[Lead API] Failed to process lead', err.code);
     if (req.params.lang) return receipt(res, language, 500);
     return res.status(500).json({ ok: false, error: 'Failed to process lead' });
   }
 }
 
+let flushing = false;
+async function flushNotifications() {
+  if (flushing) return;
+  flushing = true;
+  try {
+    for (let count = 0; count < 10; count++) {
+      if (!await deliverPending(pool, telegramNotifier)) break;
+    }
+  } catch (error) {
+    console.error('[Telegram] queue error', error.code);
+  } finally {
+    flushing = false;
+  }
+}
+
 await ensureSchema();
+await pool.query(migration);
+setInterval(flushNotifications, 15000).unref();
+void flushNotifications();
 
 app.listen(PORT, () => {
   console.log(`[Lead API] Listening on port ${PORT}`);

@@ -138,3 +138,27 @@
 @media (max-width: 760px) {
   .nl-hero-price strong { display: block; font-size: 24px; }
 }
+
+.v4-hero h1 .v4-hero-coast {
+  display: block;
+  margin-top: .35em;
+  font-size: clamp(20px, .42em, 42px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.v4-hero-copy #hero-title { margin-bottom: 12px; }
+.v4-hero-cities {
+  margin-bottom: 18px;
+  color: #fff;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .v4-hero-inner { padding-block: 36px; }
+  .v4-hero-cities { margin-bottom: 14px; }
+  .v4-site .v4-hero-copy > p { line-height: 1.45; }
+}

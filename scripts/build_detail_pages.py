@@ -79,7 +79,7 @@ def page_shell(lang, kind, key, title, description, body, photo=None):
     name = escape(title)
     paths = {code: detail_url(code, kind, key) for code in LANGUAGES}
     image = f'<meta property="og:image" content="{escape(SITE + photo if photo.startswith("/") else photo)}">' if photo else ''
-    extra = '<link rel="stylesheet" href="/turnkey.css"><script defer src="/script.js?v=3"></script>' if lang == 'es' and key == 'complex' else ''
+    extra = '<link rel="stylesheet" href="/turnkey.css"><script defer src="/script.js?v=4"></script>' if lang == 'es' and key == 'complex' else ''
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -142,7 +142,7 @@ def service_page(lang, key, t):
         template = Path(__file__).with_name('turnkey_es.html').read_text()
         body = template.format(items=items, calculator=CALCULATOR, photo=photo, api=LEADS_API)
         return page_shell(lang, 'services', key, 'Reformas integrales en Valencia',
-                          'Reformas llave en mano de pisos y casas en Valencia. Visita y medición gratuitas, presupuesto por partidas en 24 horas y proyectos realizados.', body, photo)
+                          'Reformas llave en mano de pisos y casas en Valencia. Visita y medición gratuitas solo en la ciudad de Valencia, presupuesto por partidas en 24 horas y proyectos realizados.', body, photo)
     body = f"""<article>
 <div class="nl-detail-intro"><div><h1>{escape(title)}</h1><p>{escape(intro)}</p>{quote_link(lang)}</div>{media}</div>
 <section class="nl-detail-section"><h2>{LABELS[lang]['scope']}</h2><ol class="nl-detail-steps">{items}</ol></section>

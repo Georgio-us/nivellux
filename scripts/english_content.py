@@ -3,8 +3,8 @@
 HOME = dict(
     nav=['Services', 'Projects', 'Our process', 'Contact'],
     menu='Open navigation', estimate='Request an estimate',
-    hero='Renovations <br>in Valencia',
-    sub='We renovate flats, houses and commercial spaces. Free site visit and measurements. Get a free quote within 24 hours.',
+    hero='Turnkey <br>renovations',
+    sub='Full and partial renovations for flats, houses and commercial spaces. Get a quote within 24 hours of our visit. Free site visits and measurements in Valencia city only.',
     works='See our work', services='Renovation services',
     services_intro='Tell us what you want to change. We’ll help you define the work before you commit.',
     feature='Full renovations',
@@ -61,7 +61,7 @@ DETAIL = dict(
     contact_eyebrow='PLANNING A RENOVATION?', contact_title='Let’s talk about your project.',
     contact_intro='Tell us about your apartment, house or commercial space. We’ll agree what we need to prepare an estimate.',
     contact_quote='Request an estimate', contact_call='Call us', contact_email='Email us',
-    footer_desc='Home renovations and commercial fit-outs in Valencia.',
+    footer_desc='Home renovations and commercial fit-outs across Spain.',
     footer_nav='Explore', footer_contacts='Contact', footer_lang='Language',
 )
 

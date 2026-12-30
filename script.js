@@ -38,14 +38,22 @@ function collectLeadFields(form) {
     return values;
 }
 
+const submissionKeys = new WeakMap();
 async function sendLeadToBackend(form, source) {
     if (!LEADS_API_URL) throw new Error('LEADS_API_URL is not configured');
+    const fields = collectLeadFields(form);
+    const signature = JSON.stringify(fields);
+    if (submissionKeys.get(form)?.signature !== signature) {
+        submissionKeys.set(form, { signature, id: window.crypto?.randomUUID?.() });
+    }
     const payload = {
+        submissionId: submissionKeys.get(form).id,
+        measurement: window.nlMeasurement?.(),
         source,
         pageUrl: window.nlLeadUrl?.() || location.origin + location.pathname,
         language: document.documentElement.lang || 'ru',
         submittedAt: new Date().toISOString(),
-        fields: collectLeadFields(form)
+        fields
     };
 
     const res = await fetch(LEADS_API_URL, {
@@ -59,6 +67,7 @@ async function sendLeadToBackend(form, source) {
     }
     const result = await res.json();
     if (result.ok !== true || !result.id) throw new Error('Lead was not confirmed');
+    submissionKeys.delete(form);
     return result.id;
 }
 

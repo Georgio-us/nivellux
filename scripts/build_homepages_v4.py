@@ -43,6 +43,21 @@ def estimate_picker(lang):
     ])
     return f'''<form class="v4-quote" id="v4-quick-quote" aria-labelledby="quick-quote-title"><div class="v4-quote-heading"><span class="v4-quote-icon" aria-hidden="true">{CALCULATOR}</span><div><h2 id="quick-quote-title">{e(q['quote'])}</h2><p>{e(estimate_help)}</p></div></div><div class="v4-quote-fields">{quote_fields}</div><div class="v4-quote-action"><button type="submit">{e(q['send'])}<span aria-hidden="true">+</span></button><small>{e(q['note'])}</small></div></form>'''
 
+HERO_CITIES = {
+    'ru': 'Валенсия, Аликанте, Бенидорм и Торревьеха',
+    'uk': 'Валенсія, Аліканте, Бенідорм і Торрев’єха',
+    'es': 'Valencia, Alicante, Benidorm y Torrevieja',
+    'en': 'Valencia, Alicante, Benidorm and Torrevieja',
+}
+
+HERO_COAST = {
+    'ru': 'на побережье Испании',
+    'uk': 'на узбережжі Іспанії',
+    'es': 'en la costa española',
+    'en': 'on the Spanish coast',
+}
+
+
 def body(lang,d):
     x = detail_copy[lang]
     estimate_cta = {'ru': 'Рассчитать смету', 'es': 'Pedir presupuesto', 'uk': 'Розрахувати кошторис', 'en': 'Request an estimate'}[lang]
@@ -99,7 +114,8 @@ def body(lang,d):
     </div>
     <div class="v4-wrap v4-hero-inner">
       <div class="v4-hero-copy">
-        <h1 id="hero-title">{d['hero']}</h1>
+        <h1 id="hero-title">{d['hero']} <span class="v4-hero-coast">{e(HERO_COAST[lang])}</span></h1>
+        <div class="v4-hero-cities">{e(HERO_CITIES[lang])}</div>
         <p>{e(d['sub'])}</p>
         <div class="nl-hero-price">{e(COSMETIC[lang][0])} <strong>{e(COSMETIC[lang][1].format(rate=COSMETIC_RATE))}</strong></div>
         <div class="v4-hero-primary">
@@ -126,13 +142,28 @@ def body(lang,d):
 </div>
 '''
 
-def english_home_template(source):
-    head = source.split('<body', 1)[0].replace('<html lang="ru">', '<html lang="en">')
-    title = 'Home and commercial renovations in Valencia | NIVELLUX'
-    description = 'Nivellux renovates apartments, houses and commercial spaces in Valencia. Explore completed projects and request an estimate for your renovation.'
+HOME_META = {
+    'ru': ('Ремонт под ключ на побережье Испании | NIVELLUX',
+           'Ремонт квартир, домов и коммерческих помещений по всей Испании. Посмотрите наши проекты и получите смету за 24 часа после замера.'),
+    'uk': ('Ремонт під ключ на узбережжі Іспанії | NIVELLUX',
+           'Ремонт квартир, будинків і комерційних приміщень по всій Іспанії. Перегляньте наші проєкти й отримайте кошторис за 24 години після замірів.'),
+    'es': ('Reformas integrales en la costa española | NIVELLUX',
+           'Reformas de pisos, casas y locales comerciales en toda España. Consulte nuestros proyectos y reciba un presupuesto en 24 horas tras la visita.'),
+    'en': ('Turnkey renovations on the Spanish coast | NIVELLUX',
+           'We renovate flats, houses and commercial spaces across Spain. Explore our projects and get a quote within 24 hours of the site visit.'),
+}
+
+
+def home_meta(head, lang):
+    title, description = HOME_META[lang]
     head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head)
     head = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]+', rf'\g<1>{description}', head)
     head = re.sub(r'(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]+', rf'\g<1>{title}', head)
+    return head
+
+
+def english_home_template(source):
+    head = source.split('<body', 1)[0].replace('<html lang="ru">', '<html lang="en">')
     head = re.sub(r'(<link rel="canonical" href="|<meta property="og:url" content=")https://nivellux.com/ru/', rf'\g<1>{SITE}/en/', head)
     head = head.replace('"ru_RU"', '"en_GB"')
     head = head.replace('/ru/#webpage', '/en/#webpage').replace('"url":"https://nivellux.com/ru/"', '"url":"https://nivellux.com/en/"').replace('"inLanguage":"ru"', '"inLanguage":"en"')
@@ -154,7 +185,7 @@ def quote_dialog(lang):
                            phone_label={'en': 'Phone number', 'es':'Teléfono', 'ru':'Телефон', 'uk':'Телефон'}[lang],
                            cosmetic=e(COSMETIC[lang][0]), upto=quick_copy[lang]['areas'][0])
     return f"""<div id="estimate">{form}</div>
-    <script src="/script.js?v=3" defer></script>
+    <script src="/script.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -169,13 +200,14 @@ for lang, data in copy.items():
             head = english_home_template((root / 'ru/index.html').read_text())
         else:
             head = path.read_text().split('<body', 1)[0]
+        head = home_meta(head, lang)
         tail = quote_dialog(lang)
         head = head.replace(f'    {FOOTER_STYLE}\n', '')
         head = re.sub(r'^    <link rel="alternate"[^\n]*\n', '', head, flags=re.M)
         head = re.sub(r'(^    <link rel="canonical"[^\n]*\n)', lambda m: m[1] + '    ' + alternates(home_paths).replace('\n', '\n    ') + '\n', head, flags=re.M)
         head = re.sub(r'"inLanguage":\[[^]]+\]', '"inLanguage":' + json.dumps(LANGUAGES, separators=(',', ':')), head)
         head = re.sub(r'^    <link rel="stylesheet" href="/site-(?:rhythm|warm|v4|header)\.css\?v=[0-9]+">\n', '', head, flags=re.M)
-        styles = ['/styles.css?v=3', '/site-v4.css?v=10', '/site-warm.css?v=2', '/site-rhythm.css?v=2']
+        styles = ['/styles.css?v=3', '/site-v4.css?v=10', '/site-warm.css?v=2', '/site-rhythm.css?v=3']
         style_tags = '\n    '.join(f'<link rel="stylesheet" href="{href}">' for href in styles)
         head = head.replace('<link rel="stylesheet" href="/styles.css?v=3">', style_tags + '\n    ' + HEADER_STYLE + '\n    ' + FOOTER_STYLE)
         head = head.replace('family=Inter:wght@400;500;600;700', 'family=Manrope:wght@400;500;600;700;800')

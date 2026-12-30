@@ -28,6 +28,13 @@
   }
   gtag('consent', 'default', permissions(false, false));
   let loaded = false;
+  let tag = 'off';
+  const refKey = 'nl-google-ref';
+  let googleSearch = false;
+  window.nlMeasurement = () => ({
+    version: 1, choice: !!choice, analytics: choice?.analytics === true,
+    ads: choice?.ads === true, tag, googleSearch
+  });
   function apply() {
     const analytics = choice?.analytics === true;
     const ads = choice?.ads === true;
@@ -36,11 +43,30 @@
     if (!ads) {
       try { sessionStorage.removeItem(attribution); } catch {}
     }
-    if (!analytics && !ads) return;
+    if (analytics) {
+      try {
+        const ref = document.referrer && new URL(document.referrer);
+        if (ref && ref.origin !== location.origin) {
+          googleSearch = /^(www\.)?google\.(com|es|co\.uk|com\.ua)$/i.test(ref.hostname);
+          sessionStorage.setItem(refKey, String(googleSearch));
+        } else if (ref) {
+          googleSearch = sessionStorage.getItem(refKey) === 'true';
+        } else {
+          sessionStorage.removeItem(refKey);
+        }
+      } catch {}
+    } else {
+      googleSearch = false;
+      try { sessionStorage.removeItem(refKey); } catch {}
+    }
+    if (!analytics && !ads) { layer.push({nl_ec:null}); return; }
     if (!loaded && /^GTM-[A-Z0-9]+$/.test(container)) {
       loaded = true;
       layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
       const script = document.createElement('script');
+      tag = 'pending';
+      script.onload = () => { tag = 'loaded'; };
+      script.onerror = () => { tag = 'failed'; };
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
       document.head.append(script);
@@ -52,12 +78,26 @@
   const allowed = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','gclid','gbraid','wbraid'];
   function leadUrl() {
     const url = new URL(location.pathname, location.origin);
-    if (choice?.ads !== true) return url.href;
+    if (choice?.ads !== true || choice.expires <= Date.now()) return url.href;
     const query = new URLSearchParams(location.search);
-    const fresh = allowed.some(key => query.has(key));
+    const fresh = allowed.some(key => query.get(key));
+    // Reuse a click only on the same visit, never for a new external entry.
+    let internal = false;
+    try { internal = new URL(document.referrer).origin === location.origin; } catch {}
+    if (!internal && !fresh) {
+      try { sessionStorage.removeItem(attribution); } catch {}
+      return url.href;
+    }
     let source = query;
     try {
-      if (!fresh) source = new URLSearchParams(sessionStorage.getItem(attribution) || '');
+      if (internal) {
+        const saved = new URLSearchParams(sessionStorage.getItem(attribution) || '');
+        if (!fresh) source = saved;
+        else if (!['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_id'].some(k => query.get(k))) {
+          for (const [k,v] of query) saved.set(k,v);
+          source = saved;
+        }
+      }
     } catch {}
     for (const key of allowed) {
       const value = source.get(key);
@@ -70,7 +110,7 @@
   }
   window.nlLeadUrl = leadUrl;
   function measure(event, data = {}) {
-    if (choice?.ads === true || choice?.analytics === true) {
+    if (choice?.expires > Date.now() && (choice.ads === true || choice.analytics === true)) {
       if (event === 'generate_lead' && !data.nl_ec) data = { ...data, nl_ec: null };
       try {
         layer.push({ event, ...data, site_language: locale });
@@ -139,6 +179,15 @@
     if (link.protocol === 'tel:') measure('phone_click');
     if (link.protocol === 'https:' && ['wa.me','api.whatsapp.com'].includes(link.hostname)) measure('whatsapp_click');
   }, true);
+  window.addEventListener('storage', event => {
+    if (event.key !== preference && event.key !== null) return;
+    const previous = choice;
+    try { choice = JSON.parse(localStorage.getItem(preference)); } catch { choice = null; }
+    if (!(choice?.expires > Date.now())) choice = null;
+    if (previous?.ads === choice?.ads && previous?.analytics === choice?.analytics) return;
+    apply();
+    leadUrl();
+  });
   apply();
   leadUrl();
   window.addEventListener('pageshow', event => {

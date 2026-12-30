@@ -73,12 +73,33 @@ function getFieldLabel(key) {
   return FIELD_LABELS[key] || key;
 }
 
-function buildTelegramLeadMessage({ leadId, source, pageUrl, language, submittedAt, createdAt, fields }) {
+function measurementSummary(pageUrl, m) {
+  if (m?.route !== 'js') return ['Источник не определён. Данные измерения отсутствуют.'];
+  let query;
+  try { query = new URL(pageUrl).searchParams; } catch { query = new URLSearchParams(); }
+  const click = m.ads && ['gclid','gbraid','wbraid'].some(k => query.get(k));
+  const campaign = m.ads && query.get('utm_campaign');
+  const term = m.ads && query.get('utm_term');
+  const source = m.ads && query.get('utm_source');
+  const clean = v => v.replace(/[\r\n\t]/g, ' ').slice(0,100);
+  const channel = click ? 'Есть метка рекламного клика Google' :
+    source ? 'UTM ' + clean(source) : m.googleSearch ? 'Переход с Google, канал не подтверждён' : 'Не определён';
+  return [
+    'Источник: ' + channel,
+    ...(campaign ? ['Кампания: ' + clean(campaign)] : []),
+    ...(term ? ['Ключ: ' + clean(term)] : []),
+    m.choice ? 'Согласие: GA4 ' + (m.analytics ? 'да' : 'нет') + ', Ads ' + (m.ads ? 'да' : 'нет') : 'Согласие не выбрано',
+    'GTM при отправке: ' + ({loaded:'скрипт загружен',pending:'загружается',failed:'ошибка загрузки',off:'выключен'}[m.tag] || 'нет сведений')
+  ];
+}
+
+function buildTelegramLeadMessage({ measurement, leadId, source, pageUrl, language, submittedAt, createdAt, fields }) {
   const lines = [
     `📥 Новая заявка #${leadId}`,
     `🧩 Тип заявки: ${getSourceLabel(source)}`,
     `🌐 Язык сайта: ${getLanguageLabel(language)}`,
-    `🔗 Страница: ${pageUrl || '-'}`,
+    `🔗 Страница: ${pageUrl?.split(/[?#]/)[0] || '-'}`,
+    ...measurementSummary(pageUrl, measurement),
     `🕒 Время отправки: ${formatLeadDate(submittedAt)}`,
     `💾 Время сохранения: ${formatLeadDate(createdAt)}`,
     '',
@@ -105,6 +126,7 @@ export function createTelegramNotifier({ botToken, chatId }) {
       const messageText = buildTelegramLeadMessage(data);
       const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
+        signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: chatId,
